@@ -1,0 +1,246 @@
+# Working with Python in Visual Studio Code
+
+In this session, we will set up Visual Studio Code for Python, and run a simple script 
+that will allow us to introduce some Python concepts.
+
+::: {.callout-note appearance="minimal"}
+## Concepts
+
+* Integrated Development Environment (IDE)
+* Python environment
+* Python REPL
+* Version control with git and GitHub
+:::
+
+## Installing Python
+
+Check your python installation: from a terminal, type `python --version`.
+Install Python from [python.org](https://www.python.org/downloads/) if needed.
+
+::: {.callout-note}
+If installing Python on Windows, you can follow the installer's invitation to 
+disabling the path length limit.
+:::
+
+## The Visual Studio Code IDE
+### Why using an IDE
+Integrated Development Environments (IDE) bring together useful features for programming under 
+a single user interface:
+
+* a text editor for writing/reading code and text files
+* coupling to execution environments such as Python virtual environments, for running code from the interface
+* language services, available as language extensions, for e.g., Python. This gives the user access to 
+  useful features for writing code: automatic code completion, code documentation, syntax highlighting, refactoring and code 
+  navigation.
+* a debugger, for executing a (failing) program step by step while allowing to inspect the value of the program's variables
+* a testing environment for code testing 
+* coupling to other services like git version control and GitHub.
+
+Visual Studio Code (VS Code) is a popular IDE (Integrated Development Environment). It was the first IDE to 
+decouple language services from the development environment proper, allowing to work with different languages from a same 
+environment.
+
+While the features listed above can also be accessed from a terminal, VS Code makes it simple to 
+work with them together, and also allows us to work similarly regardless of our operating systems.
+
+### Installing Visual Studio Code
+
+Download Visual Studio Code from [code.visualstudio.com](https://code.visualstudio.com/Download).
+
+After installing and launching VS Code, you will be guided by a quick walkthrough,  `Get started with VS Code`, prompting you 
+to:
+
+* *Use AI features* - we won't use them here
+* *Choose your theme* - the initial choice is basic, but more eye-pleasing themes  can be installed later:
+  * from the menu: *File* > *Preferences* > *Themes* > *Color theme*
+  * with a short cut: Ctrl-K Ctrl-T
+* *Rich support for all languages* - clicking takes you to the extensions marketplace (Ctrl-Shift-X, or `Extensions` icon on the left-bar menu):
+  * enter 'python' in the search field
+  * select the *Python* extension, with the description starting by 
+    *Python language support*
+  * and install the extension
+
+Installing the Python extension starts a new walkthrough, `Get started with Python development`, inviting you to
+
+* *Open or create a project folder*: create a dedicated folder, e.g. `practical-python`, for this and following lessons.
+* *Create a Python file*: this opens a new file in the main window, with a provisory title 'Untitled-1' 
+  * in the file, type `print("Hello World!")`
+  * click Ctrl-S to save the file; save it as `hello_world.py`
+* *Select or create a Python environment*: 
+  * click on the *Create environment* button
+  * in the top window, select *Venv* as environment type: `venv` virtual environments use a built-in 
+    python package, in contrast to Conda, so they do not require an additional installation; besides, the environment's files are stored 
+    in a project-local folder by default, and can be easily removed at the end of the project.
+  * select a Python interpreter (the latest one if you have several versions) for the environment
+  * by default, the virtual environment is always called `.venv` (you only need one environment per project) 
+* *Run and debug your Python file*:
+  * select/open `hello_world.py` - click on the right tab in the main editor window, or from the *Explorer* menu (top icon on the left bar)
+  * you can verify that the correct environment is selected on the bottom right of the interface, it should appear as `3.xx.yy (.venv)`, 
+    where 3.xx.yy is your Python version.
+  * to run `hello_world.py`, click on the triangle/arrow icon on the top right of the interface. This will launch a terminal, execute the 
+    script with the appropriate command for your operating system, and print the script's output to the terminal.
+
+
+::: {.callout-tip}
+* you can always return to a walkthrough: the ones that you have visited appear on the welcome page when you launch VS Code, and they are also 
+listed under the top menu bar: *Help* > *Welcome*
+* the *Command Palette* is a command search bar. It is invoked with Ctrl-Shift-P or F1
+* VS Code has many functionalities, many of which are associated to a keyboard shortcut. If you only want to remember one, let it be Ctrl-Shift-P (or F1).
+  The second one to remember is Ctrl-K Ctrl-R, for an [overview of keyboard shortcuts](https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf). 
+* not all functionalities are directly available in all circumstances, as their availability may depend on which VS Code window is active at a 
+  particular time (explorer, text editor, terminal, etc.)
+* some commands launch a pop-up window at the top of the interface. Press `Esc` to close it.
+:::
+
+## Activating the Python environment from the terminal
+We will need to use the terminal for installing additional Python libraries. Our local Python environment needs to be activated before 
+installing these libraries.
+
+### Mac / Linux / Windows with Git Bash
+Using the command palette, select or type `Python: Create Terminal` to open a terminal where the Python environment is already activated.
+
+Alternatively, one can open a bash terminal with `Create New Terminal (With Profile)` and select `bash` (or `Git Bash`).
+In the terminal, activate the Python environment with:
+```sh
+source .venv/bin/activate
+```
+
+### Windows PowerShell
+Open a PS terminal from the command palette with `Create New Terminal (With Profile)` and select `PowerShell`.
+
+In the terminal, type
+```PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+:::{.callout-note}
+If this fails with an error stating that the file "cannot be loaded because running scripts is disabled on this system", type 
+`Set-ExecutionPolicy Unrestricted -Scope Process` in the terminal and retry.
+:::
+
+## Jupyter notebooks in VS Code
+
+Install `jupyter` in your `.venv` python environment: open a terminal; ensure that the environment is activated (the command line should start with `(.venv)`), and type:
+```bash
+pip install jupyter
+```
+Create a jupyter notebook, `hello.ipynb`, and select the kernel button on the top right corner of the notebook. Choose successively:
+*Select Another Kernel* > *Python environments* > *.venv*
+
+
+## Git and GitHub in VS Code
+Let us set up a repository to record code and notebooks at different stages.
+
+### Project structure
+Let us first set up a basic structure for the project:
+
+* Create a `quickstart` folder and move the starter script and notebook under it
+* leave the `.venv` folder at the root of the directory.
+* add a new file `.gitignore` at the root of the directory, to specify git exclusion patterns. Add the following lines to it:
+  ```
+  .venv
+  .vscode
+  *.pyc  
+  ```
+* add a README.md file, with the following content for instance:
+  ```
+  # Practical Python for the Humanities
+  ```
+
+### Signing in to GitHub
+
+Open the `Accounts` menu at the bottom left of the interface, and select `Backup and Sync settings`; sign in to GitHub, 
+authorizing VSCode to access your GitHub account. Now return to VSCode, your GitHub username should appear in the `Accounts` menu.
+
+### ssh setup
+We need to setup an SSH (Secure-Shell Protocol) connection between the local repository and GitHub
+
+Check if you already have an ssh keypair; from a bash or PS terminal, type:
+```bash
+cat ~\.ssh\id_ed25519.pub
+```
+If this outputs a line starting with ssh-ed25519, you have a keypair. You can copy the line (this is your public key) for the next step.
+
+Otherwise, generate an ssh keypair with ssh-keygen from the terminal:
+```bash
+ssh-keygen -t ed25519 -C "work"
+```
+Replace 'work' by any comment that identifies your laptop. 
+
+Add the public key to your GitHub account: 
+
+* login to GitHub
+* select your account menu on the top-right of the page
+* select *Settings*, then on the left-hand-side menu, *SSH and GPG keys*
+* click on *New SSH key*: paste the public key in the *Key* field, and add the "work" or your own identifier to the *Title* field.
+
+
+### Initial commit
+
+
+Toggle the source-control menu (Ctrl-Shift-G), and 
+
+* click on `Initialize repository`. The changes are set to *untracked* (U). You can choose to stage 
+each file individually, or stage all files together when committing.
+* Enter `Initial commit` as message, then click on `Commit`.
+* Select `Publish Branch`. The name of the repository is set to the VSCode project folder name, which is the best default. You 
+  can choose to create a public or a private repository.
+
+The Graph submenu gives an overview of commits. 
+
+On the bottom left of the VSCode window, click on `main`, then hover over `main` or `origin/main` and select the GitHub icon to open 
+the repository in your browser.
+
+
+## Exercises
+
+### The left menu bar
+
+Click in turn on each of the 6 icons on the (top of the) left menu bar to find out what it does, and fold each of them back by 
+clicking on them again.
+
+### Command palette
+
+Open the command palette, and search for `python`, for python-related commands. 
+
+* Try out *Start Native Python REPL*, and print *Hello World!* in the REPL.
+* Now use the command palette again, but this time to create a new file, and save it as `hello_world_v2.py`. Leave it empty for now.
+* Use the command palette to create a new venv-based python environment, but name it `.venv2`. What happens when you try to do that, and 
+  why?
+
+### Themes
+
+I find none of the basic VS Code themes particularly pleasant. Browse online to [vscodethemes.com](https://vscodethemes.com/):
+
+* select *Python* on the top bar menu, to see how different themes highlight Python syntax. 
+* click on the light icon next on the top bar menu, if you prefer light or dark themes
+* click on one theme that you like, then select *Open with VS Code*. If nothing happens, take note of the theme's name and ...
+* head back to VS Code, open the Extensions Marketplace, and enter the theme's name.
+* select the theme's extension, and click on *Install*
+
+
+### Syntax highlighting
+
+Edit 'hello_world_v2.py' created above and add the following content to it:
+```python
+message = "Hello world!"
+print(message)  
+```
+1. Run the file and make sure its output is correct.
+
+2. Now replace one of the double quotes by a single quote in "Hello World!". The string should be highlighted as a result. 
+Hover over it for information. 
+What happens when you run the script?
+
+3. Without correcting the error, insert a few blank spaces to the left of `message` on the first line. What happens? 
+
+4. Now add a typo to one of the instances of 'message'. What happens now? If you click on the mention that is highlighted, 
+you should see a bulb icon appear; clicking on it should list correction suggestions (you can also directly type Ctrl-. after clicking on the 
+mention).
+
+### Python formatter
+
+Python formatters increase the readability of the code by enforcing styling recommendations. They can be installed as extensions.
+
+Install for instance `Black Formatter`, then select `hello_world_v2.py`. Add extra blanks around the `=` sign, and extra lines at the beginning and 
+end of the file. Run the formatter with `Ctrl-Shift-I`.

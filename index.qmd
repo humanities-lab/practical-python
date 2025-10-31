@@ -1,0 +1,14 @@
+# Preface {.unnumbered}
+
+This is a hands-on course for semi-beginners in Python programming, with a focus on text applications in the Humanities.
+
+We will use the Visual Studio Code IDE, as it allows to work both with scripts and notebooks in an OS-independent manner, 
+and to extend one's programming skills with software-development practices, such as version control and testing.
+
+The course contains a refresher on built-in Python types, but otherwise assumes that one is familiar enough with Python to 
+dive into practical applications.
+
+The first application deals with text manipulation: we will download a [project Gutenberg](https://www.gutenberg.org) book 
+as a text file and apply basic methods for preprocessing it.
+
+

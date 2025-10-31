@@ -1,0 +1,323 @@
+# Testing and debugging
+
+We will perform some more processing on the `Pride and prejudice` text, by removing illustration placeholders. We will first define the method `filter_illustrations` 
+that inputs a list of chapter lines, and outputs filtered lines. This method will be applied to each chapter in turn to create a modified 
+list of chapters.
+
+This will be the opportunity to explore testing more in-depth and introduce debugging.
+
+:::{.callout-note appearance='simple' icon=false}
+## Concepts
+
+* *Python*:
+  * `all` and `any`
+  * error handling
+  * testing with `pytest`
+* *Software development*
+  * test-driven development
+  * debugging
+* *Computing*
+  * edge cases
+:::
+
+
+## Testing
+
+Testing allows to verify systematically that methods function according to expectations. It is useful to guide the design of more 
+complicated functions. There exists several testing frameworks for Python, and we will use [pytest](https://docs.pytest.org/en/stable/).
+Select the Testing menu on the left-hand side, and configure testiing it with `pytest`; select `text_processing` as discovery folder.
+
+Create a `tests` folder under `text_processing`, and create a file `test_gutenberg.py` in the new folder.
+Add the following content to it:
+```python
+import text_processing.gutenberg as gb
+
+url = "https://www.gutenberg.org/ebooks/1342.txt.utf-8"
+
+txt = gb.read_txt(url, save_dir=os.path.join('text_processing', 'data'))
+novel_lines = gb.list_novel_lines(txt)
+chapters = gb.list_by_chapter(novel_lines)
+
+def test_chapter_count():
+    assert len(chapters) == 61
+```
+We know that there are 61 chapters from reading the book, or scrolling to the last chapter...
+
+In the Testing menu, you should see the name of your project folder. Unfolding it reveals a hierarchy of test scopes, allowing you to 
+run all `test_xx.py` files in your project, or select individual test files or test methods.
+
+Running the `test_chapter_count` test, to verify that one arrives to the right count, fails in this case, resulting in:
+```python
+text_preprocessing/test_preprocessing.py F                               [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_chapter_count ______________________________
+
+    def test_chapter_count():
+>       assert len(chapters) == 61
+E       AssertionError: assert 59 == 61
+E        +  where 59 = len([['', '', 'It is a truth universally acknowledged, that a single man in possession', 'of a good fortune must be in wan...on those of Netherfield. The visit', 'was returned in due form. Miss Bennet’s pleasing manners grew on the', ...], ...])
+
+text_preprocessing/test_preprocessing.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED text_preprocessing/test_preprocessing.py::test_chapter_count - Asserti...
+============================== 1 failed in 0.06s ===============================
+Finished running tests!
+```
+The line `AssertionError: assert 59 == 61` informs us that the actual value computed by our code is 59, against the expected 61. 
+Inspecting the chapter titles in the book more closely reveals that not all titles end with a period. Let us update our regular expression 
+to search for zero or more periods, 
+from: 
+
+```python
+chapter_pattern = re.compile(r"chapter [IVXL]+\.\]*", flags=re.I)
+```
+to 
+```python
+chapter_pattern = re.compile(r"chapter [IVXL]+\.*\]*", flags=re.I)
+```
+Rerun the `test_chapter_count` test again, and this should result in:
+```python
+text_preprocessing/test_preprocessing.py .                               [100%]
+
+============================== 1 passed in 0.03s ===============================
+Finished running tests!
+```
+
+## Test-driven development
+Test-driven development consists in defining tests for program functions, prior to writing the functions. This is recommended for more 
+complex functions, for which the implementation may not be correct from the start. Test-driven development forces us to state ahead 
+precisely what the output of functions should be.
+
+In this case, we could want to make sure that applying the `filter_illustrations` method to all chapters will result in modified chapters that:
+
+* are shorter or equal in length to the input chapters
+* (but at least some chapters should be shorter)
+* do not contain the string 'Illustration' 
+
+In `gutenberg.py`, add the method stub:
+```python
+def filter_illustrations(lines):
+    pass  # we will fill this in later on
+```
+In `tests/test_gutenberg.py`, add the following function:
+
+```python
+def test_illustration_filtering():
+    assert all(len(gb.filter_illustrations(chapter)) <= len(chapter) for chapter in chapters)
+    assert not all(len(gb.filter_illustrations(chapter)) == len(chapter) for chapter in chapters)
+    assert not any('Illustration' in line for chapter in chapters for line in gb.filter_illustrations(chapter))
+```
+
+We can now write the code for `filter_illustrations`. We can observe in the text that illustrations start with a line starting with '[Illustration' and 
+end with a line ending with ']'. We are going to list the starting lines and ending lines separately, and filter the text outside of illustrations, that is:
+
+* the lines from the start of the book to the first illustration start line
+* the lines between all illustration-ending lines and the next illustration-starting lines
+* the lines following the last illustration-ending line
+
+```python
+def filter_illustrations(lines):
+    start_indices = [i for i, line in enumerate(lines) if line.startswith('[Illustration')]
+    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]
+    result = lines[0:start_indices[0]]
+    for i in range(len(end_indices)):
+        result += lines[end_indices[i] + 1: start_indices[i + 1]]
+    result += lines[end_indices[-1] + 1:]
+    return result
+```
+
+## Edge cases
+Testing the method with `test_illustration_filtering` results in an error:
+```python
+        result = lines[0:start_indices[0]]
+        for i in range(len(end_indices)):
+>           result += lines[end_indices[i] + 1: start_indices[i + 1]]
+E           IndexError: list index out of range
+
+text_preprocessing/gutenberg.py:71: IndexError
+=========================== short test summary info ============================
+FAILED text_preprocessing/test_preprocessing.py::test_illustration_filtering
+```
+
+The test fails with an index error: we are trying to access a list at an index that exceeds its limits. 
+For a list of length n in Python, indices go from 0 to *n-1*. As we are iterating *i* between 0 and *len(end_indices) - 1* through the `range` function, 
+i is always a suitable index for end_indices. However, as `start_indices` and `end_indices` should have the same length, *i+1* exceeds the maximum index for 
+`start_indices`. Consequently, we should let i range from 0 to *len(end_indices) - 1* (or equivalently, *len(start_indices) - 1*). This is also correct as 
+the last illustration-ending line is already processed as a final edge case.
+Correct the function as follows:
+```python
+def filter_illustrations(lines):
+    start_indices = [i for i, line in enumerate(lines) if line.startswith('[Illustration')]
+    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]
+    result = lines[0:start_indices[0]]
+    for i in range(len(end_indices) - 1):
+        result += lines[end_indices[i] + 1: start_indices[i + 1]]
+    result += lines[end_indices[-1] + 1:]
+    return result
+```
+
+## Raising errors
+Testing the method results in the same error as before however:
+```python        
+        for i in range(len(end_indices) - 1):
+>           result += lines[end_indices[i] + 1: start_indices[i + 1]]
+E           IndexError: list index out of range
+```
+We have assumed until now that `start_indices` and `end_indices` have the same length, but what if they haven't?
+Let us force the `filter_illustrations` to return an error if the lists are of different lengths, and add an 
+informative error message to it:
+```python
+def filter_illustrations(lines):
+    start_indices = [i for i, line in enumerate(lines) if line.startswith('[Illustration')]
+    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]
+    if len(start_indices) != len(end_indices):
+        raise ValueError(f'found different indices: start indices: {start_indices}, end indices: {end_indices}')
+    result = lines[0:start_indices[0]]
+    for i in range(len(end_indices) - 1):
+        result += lines[end_indices[i] + 1: start_indices[i + 1]]
+    result += lines[end_indices[-1] + 1:]
+    return result
+```
+Testing shows now that our assumption was indeed wrong, and that we detected more illustration endings than starts:
+```python
+        if len(start_indices) != len(end_indices):
+>           raise ValueError(f'found different indices: start indices: {start_indices}, end indices: {end_indices}')
+E           ValueError: found different indices: start indices: [2, 245], end indices: [2, 111, 245]
+
+text_preprocessing/gutenberg.py:68: ValueError
+```
+
+:::{.callout-note}
+Python [exceptions](https://docs.python.org/3/library/exceptions.html#concrete-exceptions) are grouped into several [types](https://docs.python.org/3/library/exceptions.html#concrete-exceptions), 
+which is useful for identifying sources of errors. When intentionally raising an error, one can generally choose from 
+a list of more generic types, such as RuntimeError or ValueError.
+:::
+
+## Error handling
+What could be useful here is to know which chapter lead to the error. We might modify the `filter_illustrations` method by 
+passing a chapter index to it, but this would make the function call more complex. Since we are interested in the 
+chapter indices for testing only, it is better to use a utility function in the test script. 
+In `test_illustration_filtering.py`, add the new function `list_erroring_chapters`, and call it at the beginning of 
+`test_illustration_filtering`:
+```python
+def test_illustration_filtering():
+    assert not list_erroring_chapters(chapters)
+    assert all(len(gb.filter_illustrations(chapter)) <= len(chapter) for chapter in chapters)
+    assert not all(len(gb.filter_illustrations(chapter)) == len(chapter) for chapter in chapters)
+    assert not any('Illustration' in line for chapter in chapters for line in gb.filter_illustrations(chapter))
+
+def list_erroring_chapters(chapters):
+    erroring_chapters = []
+    for i, chapter in enumerate(chapters):
+      try:
+        gb.filter_illustrations(chapter)
+      except:
+        erroring_chapters.append(i)
+    return erroring_chapters
+```
+
+:::{.callout-note}
+The `try`/`except` block provides control about the execution of programs when errors are encountered. 
+With the `try` block, the `gb.filter_illustration(chapter)` is executed as long as no error is encountered. 
+The `except` block is triggered if the call fails: without it, the program would stop with an error; with 
+it, the program is continued in spite of the error, and `erroring_chapters.append(i)` is executed. 
+:::
+
+Our test now fails, but giving us a list of chapters which lead to an error:
+```python
+    def test_illustration_filtering():
+>       assert not list_erroring_chapters(chapters)
+E       AssertionError: assert not [47, 48, 60]
+E        +  where [47, 48, 60] = list_erroring_chapters([['', '', 'It is a truth universally acknowledged, that a single man in possession', 'of a good fortune must be in wan...on those of Netherfield. The visit', 'was returned in due form. Miss Bennet’s pleasing manners grew on the', ...], ...])
+
+text_preprocessing/test_preprocessing.py:16: AssertionError
+```
+
+::: {.callout-note}
+The statement `not list_erroring_chapters(chapters)` returns a truth value, `True` or `False` depending on whether the list returned by `list_erroring_chapters(chapters)` is empty or not. This relies on the fact that all values in Python, regardless of their data type, take a truth value. For lists, empty lists are *falsy*, while non-empty lists are *truthy*, so an empty `list_erroring_chapters(chapters)` resolves to `False`, and `not list_erroring_chapters(chapters)` to `True`. 
+:::
+
+## Debugging
+The chapter indices 47, 48, and 60 correspond to the book chapters 48, 49 and 61 as Python starts indexing from 0. 
+Knowing that errors occur in these chapters, we could inspect the source text for these chapters to find the source of the errors. 
+This would be feasible here, because the text is fairly short. It would be more practical to be able to inspect the text as it is being executed. 
+We can use debugging for this. 
+
+In `gutenberg.py`, left click to the left of the line `raise ValueError(` in the `filter_illustrations`. This defines a *breakpoint* for the debugger.
+In `test_preprocessing.py`, right-click to the left of the line `def test_illustration_filtering():`, and select `Debug Test`.
+This starts the debugger and opens the debugging menu, with:
+
+* the main window showing `gutenberg.py`, with a highlighted line `raise ValueError(` in the `filter_illustrations` method. This is were execution is temporally paused, because we set a breakpoint for the debugger. Note that the breakpoint can only be accessed if the start and end index lists are of different lengths.
+* the top left-hand-side menu shows the variables that are currently active and their values. 
+* the bottom left-hand-side menu shows the *call stack*, listing the methods that are currently active.
+* the top bar above the main window displays play/pause buttons to proceed through the debugging. In practice, one may want to use several breakpoints to step through the program.
+
+At this stage, we are not better informed than before, but we can use the active variables inspection offered by the debugger to add more informative variables. We could for instance add a variable to display a few lines before line 111, as this is the illustration end line for 
+which the start line is missing. Add the following variable just before raising the ValueError:
+```python
+missed_lines = lines[105:112]
+```
+
+Rerun the debugger for the test. The debugger shows the `missed_lines` variable, and we can now see that line 107 contains, *but does not start with* the string `'[Illustration'`.
+
+### Conditional breakpoints
+Breakpoints can be edited to be executed according to some condition. Rather than adding a variable for debugging, we could also add a breakpoint earlier in the call stack. For instance we could set a breakpoint as we start processing chapter index 47. 
+
+In `test_preprocessing.py`, add a breakpoint at the line `gb.filter_illustrations(chapter)` in the `list_erroring_chapters` function. Then right-click on the breakpoint, and select `Edit breakpoint`. Next to `Expression`, type `i == 47`.
+
+Restart the debugger. The first breakpoint we encounter is our new, conditional breakpoint, which gives us access to the contents of the variable `chapter` at index `i == 47`. Click on the `chapter` variable on the top left-hand-side menu. This gives us the list of all the lines in this chapter. Knowing that our missing start line is a few lines ahead of line 111, we can directly inspect the chapter lines to find it.
+
+:::{.callout-note}
+## Stepping through the code
+
+From the first breakpoint, we can continue code execution step by step. The `Step into` function (downarrow on the top bar of the debugger) for instance brings us to the first line of `filter_illustrations(chapter)`. 
+:::
+
+We have thus found that at least one illustration could not be detected because the `'[Illustration'` string did not start the line. 
+Let us correct the way we detect illustration start lines by simply looking for 
+lines that contain `'[Illustration'`
+```python
+def filter_illustrations(lines):
+    start_indices = [i for i, line in enumerate(lines) if '[Illustration' in line]
+    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]
+    if len(start_indices) != len(end_indices):
+        raise ValueError(f'found different indices: start indices: {start_indices}, end indices: {end_indices}')
+    result = lines[0:start_indices[0]]
+    for i in range(len(end_indices) - 1):
+        result += lines[end_indices[i] + 1: start_indices[i + 1]]
+    result += lines[end_indices[-1] + 1:]
+    return result
+```
+
+The test should pass now.
+
+## Exercises 
+### Everything is an object in Python, including functions 
+As we add more tests, it could be practical to have a function like `list_erroring_chapters` for other functions than `filter_illustrations`. 
+We can modify `list_erroring_chapters` to make it more generic, by passing the tested function as an argument `chapter_fn`:
+```python
+def list_erroring_chapters(chapters, chapter_fn):
+    erroring_chapters = []
+    for i, chapter in enumerate(chapters):
+      try:
+        chapter_fn(chapter)
+      except:
+        erroring_chapters.append(i)
+    return erroring_chapters
+```
+
+How should you modify the call to `list_erroring_chapters` in the body of `test_illustration_filtering` to reflect this change, and 
+apply the new version of `list_erroring_chapters` to `filter_illustrations`? 
+
+Rerun the tests to make sure. 
+
+### What if some chapters have no illustrations?
+What would happen if we called `filter_illustrations` on a chapter that does not contain illustrations?
+
+* How can you modify `test_illustration_filtering` to test for this?
+* How can you modify `filter_illustrations` to return the chapter unmodified if this happened?
+
+
+### Git
+Make a new git commit. Make sure to use the `+` icon to stage changes before committing them.

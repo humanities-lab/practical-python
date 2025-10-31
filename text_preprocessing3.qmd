@@ -1,0 +1,169 @@
+# Final script
+
+Let us now join chapter lines into alineas, using blank lines as alinea markers.
+We will remove blank lines for each chapter, and write the preprocessed book as a json file.
+
+:::{.callout-note appearance='simple' icon=false}
+## Concepts
+
+* *Python*:
+  * utility libraries: `more_itertools`
+  * anomymous (lambda) functions 
+  * callable scripts with `__main__` 
+:::
+
+
+We will start by writing a test function to state ahead some desiderata for the reshaped text:
+
+* each chapter should be a string with no two consecutive line returns or blanks; 
+* there should be no initial or final line returns or blanks; 
+* consecutive lines are to be joined by a single blank space.
+
+In the test script, add:
+```python
+def test_alinea_shaping():
+    assert gb.reshape([' ', 'a b c', 'd e f', '', '', 'g  h ', '']) == 'a b c d e f\ng h'
+    assert all("\n\n" not in gb.reshape(chapter) for chapter in chapters)
+    assert all("  " not in gb.reshape(chapter) for chapter in chapters)
+    assert all(gb.reshape(chapter).strip() == gb.reshape(chapter) for chapter in chapters)
+```
+
+Our `reshape` function can iterate over chapter lines and progressively build a single output string, but 
+we can also look for a library that could directly regroup consecutive lines. 
+
+## Utility libraries: more_itertools
+We will use the [split_at](https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.split_at) 
+function of the `more_itertools` library, to split the chapter lines at empty lines.
+
+Because this is not a built-in library, we first need to install it. Make sure that the local `.venv` environment is active, and install
+ the library from the terminal:
+```bash
+pip install more_itertools
+```
+
+then in the script:
+```python
+from more_itertools import split_at
+
+def reshape(lines):
+    splitlines = [linegroup for linegroup in split_at(lines, lambda x: x == '')]
+    alineas = [' '.join(linegroup) for linegroup in splitlines]
+    return '\n'.join(alineas)
+```
+
+:::{.callout-note}
+## Lambda expressions and anonymous functions
+The expression `lambda x: x == ''` defines an anonymous function that takes an argument `x` and returns the value of the 
+expression `x == ''`. This function is applied in turn to each element of the `lines` list.
+
+Functions that return a truth value are called *predicates*. The `split_at` function takes two arguments: an iterable variable such 
+as a list, and a predicate that identifies which elements of the iterable should be used as split points.
+:::
+
+The `reshape` function implements the main functionality, but does not cover consecutive empty lines or blanks. This 
+becomes apparent when running the test function. 
+We can deal with consecutive empty lines by filtering them out after splitting, and with consecutive blanks by 
+stripping lines when rebuilding alineas:
+
+```python
+def reshape(lines):
+    splitlines = [linegroup for linegroup in split_at(lines, lambda x: x == '') if linegroup]
+    alineas = [' '.join(line.strip() for line in linegroup) for linegroup in splitlines]
+    return '\n'.join(alineas)
+```
+
+At this stage we should see that all but the final test (no consecutive blank spaces) succeed.
+
+Add the following utility function to `test_gutenberg.py`:
+
+```python
+def list_failing_chapters(chapters, test_fn):
+    return [i for i, chapter in enumerate(chapters) if not test_fn(chapter)]
+```
+And replace the last assertion of `test_alinea_shaping` with:
+```python
+assert not list_failing_chapters(chapters, lambda chapter: "  " not in gb.reshape(chapter))  
+```
+Running the test will still fail, but also display the indices of the erroring chapters. 
+In this, case the 14th chapter (index 13) is the culprit. 
+
+
+## Interactive debugging
+
+We can use this information about chapters for debugging:
+
+* add a breakpoint to the last assertion of `test_alinea_shaping` 
+* start the debugger until the breakpoint is reached
+* now add a conditional breakpoint to the last line of the `reshape(lines)` function in `gutenberg.py`, selecting `Hit count 14`
+* return to the `test_alinea_shaping` function definition, and edit the breakpoint to make it conditional, with the condition `Wait for breakpoint:` and select the breakpoint in `gutenberg.py` from the pop-up list 
+* continue debugging with F5, or the `Continue` icon on the top debugging bar. This takes the debugger to the conditional breakpoint in 
+the `reshape` function, but only at the 14th count.
+* from there, one can access the lines or alineas of the chapter to find one with a double blank,
+
+
+Reviewing the alineas reveals the following source of error:
+```
+that he never read novels”      H.T Feb 94
+```
+
+This line is part of an illustration placeholder, which we forgot to remove, as the `reshape` function 
+does not call `filter_illustrations` yet. Let us correct that in `reshape`:
+```python
+def reshape(lines):
+    lines = filter_illustrations(lines)
+    splitlines = [linegroup for linegroup in split_at(lines, lambda x: x == '') if linegroup]
+    alineas = [' '.join(line.strip() for line in linegroup) for linegroup in splitlines]
+    return '\n'.join(alineas)
+```
+All tests should pass now.
+
+## Saving to json
+
+Let us save the preprocessed text to a local file for later processing.
+
+```python
+import json
+
+def save_to_json(chapters, path):
+  with open(path, 'w') as f:
+    json.dump(chapters, f, ensure_ascii=False, indent=2)
+```
+
+## Main function
+
+Let us group the separate processing steps into a `preprocess` function, and make the script callable:
+
+```python
+def preprocess(url, title, save_dir=os.path.join('text_preprocessing', 'data')):
+    text = read_txt(url, file_name=f"{title}.txt")
+    chapters = [reshape(chapter) for chapter in list_by_chapter(list_novel_lines(text))]
+    save_to_json(chapters, os.path.join(save_dir, f"{title}.json"))
+
+
+if __name__ == '__main__':
+    url = "https://www.gutenberg.org/ebooks/1342.txt.utf-8"
+    title = 'pride_and_prejudice'
+    preprocess(url, title)
+```
+
+With the `gutenberg.py` script opened, press the *Play* icon ('Run Python File') on the top-right menu to execute the script.
+
+## Exercises
+### json dump with default arguments
+Modify the `save_to_json` function to call `json.dump` with the default arguments for `ensure_ascii` and `indent`. Run the `gutenberg.py` script again and observe the result on the json output `pride_and_prejudice.json`
+
+### split and split_at
+
+Compare the string function [split](https://docs.python.org/3/library/stdtypes.html#str.split) and the more generic [split_at](https://more-itertools.readthedocs.io/en/stable/_modules/more_itertools/more.html#split_at).
+
+How can you call each of these functions to split the string `"a, b, c"` into the list `['a', 'b', 'c']`?
+
+Modify both function calls to split `"a, b, and c"` into `['a', 'b', 'c']`.
+
+### Refactoring
+Rewrite the `filter_illustrations` method to use `split_at` with a predicate using the `'[Illustration'` substring.
+ Make sure that multiline illustrations are properly removed and that all tests still pass.
+
+
+### Git
+Make a new git commit. 

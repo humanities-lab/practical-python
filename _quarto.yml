@@ -1,0 +1,29 @@
+project:
+  type: book
+
+book:
+  title: "Practical Python for the Humanities"
+  author: "Humanities Lab"
+  date: "8/13/2025"
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - vscode.qmd
+    - data_types.qmd
+    - part: "Text preprocessing"
+      chapters:
+        - text_preprocessing.qmd
+        - text_preprocessing2.qmd
+        - text_preprocessing3.qmd
+
+# bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - sandstone
+
+execute:
+  freeze: auto
+
+

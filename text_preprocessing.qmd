@@ -1,0 +1,268 @@
+# Reading and writing text files
+
+We will download a book from Project Gutenberg, [Pride and prejudice](https://www.gutenberg.org/ebooks/1342) and shape it for future processing. 
+
+:::{.callout-note appearance='simple' icon=false}
+## Concepts
+
+* *Python*:
+  * list comprehensions, enumerations and list indexing
+  * reading and writing text files
+  * regular expressions 
+* *Software development*
+  * project setup: working in parallel with python scripts and notebooks
+  * refactoring
+* *Computing*
+  * caching
+:::
+
+## Setup
+We will use both a python script and a notebook: the script for recording reusable methods, and the notebook for exploratory and interactive work.
+
+Create a folder called text_processing in the project workspace, with the following structure:
+
+```
+text_processing/
+  |
+  |-- __init__.py
+  |-- gutenberg.py
+  |-- pride_and_prejudice.ipynb
+```
+
+Make sure that local `.venv` python environment is activated.
+
+## Reading from the web with urllib.request
+
+In the script, define a function to return the text from a given url:
+```python
+import urllib.request
+
+def read_txt(url):
+  with urllib.request.urlopen(url) as f:
+    text = f.read().decode('utf8') 
+    return text
+```
+
+In the notebook, import the `read_txt` method, define the url for *Pride and prejudice*, and 
+print the beginning of the text:
+
+```python
+import gutenberg as gb
+
+url = "https://www.gutenberg.org/ebooks/1342.txt.utf-8"
+text = gb.read_txt(url)
+print(text[:300])
+```
+
+
+:::{.callout-note appearance='simple' icon=false}
+## Exercise
+How would you go about printing the last 300 characters of the text?
+::: 
+
+## Transforming and filtering with list comprehensions
+
+Let us try to isolate the text of the novel, looking for its start and end. 
+One way to do it consists in splitting lines, and listing the start of the first lines.
+```python
+lines = text.splitlines() 
+line_starts = [line[:50] for line in lines]
+line_starts[:30]
+```
+The start of the novel is marked by `'*** START'` (at the beginning of a line)
+
+Let us look for lines with 'END' in them:
+```python
+endlines = [line for line in lines if 'END' in line]
+endlines
+```
+This yields:
+```python
+['                                  END',
+ '*** END OF THE PROJECT GUTENBERG EBOOK PRIDE AND PREJUDICE ***',
+ 'where we have not received written confirmation of compliance. To SEND']
+```
+We will take the line starting with `*** END` as marking the end of the novel. 
+
+In the script, define
+```python
+def list_novel_lines(txt):
+  lines = txt.splitlines()
+  start_index = [i for i, line in enumerate(lines) if line.startswith('*** START')][0]
+  end_index = [i for i, line in enumerate(lines) if line.startswith('*** END')][0]
+  novel = lines[start_index + 1:end_index]
+  return novel
+```
+In the notebook:
+
+```python
+novel_lines = gb.list_novel_lines(text)
+```
+:::{.callout-warning}
+It is necessary to *restart* the notebook every time a change is made to the python script. 
+You can progressively remove cells that you do not need anymore (as long as they do not 
+define variables used in other cells).
+:::
+And try:
+```python
+novel_lines[:15]
+```
+and
+```python
+novel_lines[len(novel_lines) - 15:]
+```
+## Regular expressions and text formatting
+The text still includes a preface, a table of contents and illustrations. 
+Let us isolate the text of the different chapters, so that the output is a list of lists, 
+where each element in the top list is a list of chapter lines.
+We will:
+ 
+* find chapter heading lines
+* find the indices of these chapter headings 
+* slice the novel lines per chapter
+
+It is useful here to browse directly through the [online text](https://www.gutenberg.org/cache/epub/1342/pg1342.txt): 
+all chapter headings except the first one are lines starting with `CHAPTER XX.`, where XX is a roman numeral.
+The first chapter heading is part of an illustration, we can take the end line `Chapter I.]` as chapter heading. 
+
+Let us define a generic regular expression pattern to capture these headings, using the [re](https://docs.python.org/3/library/re.html) library. In the script:
+```python
+import re 
+
+chapter_pattern = re.compile(r"chapter [IVXL]+\.\]*", flags=re.I)
+```
+Chapter heading lines are those that match this expression. We will iterate through the novel's lines to find the 
+indices of matching lines, and then iterate through these indices to slice the novel's lines, excluding the chapter headings. 
+The last chapter content is added separately, as it is not ended by a following chapter. 
+```python
+def list_by_chapter(novel_lines):
+  chapter_indices = [i for i, line in enumerate(novel_lines) if re.match(chapter_pattern, line)]
+  chapters = [novel_lines[chapter_indices[i] + 1:chapter_indices[i+1]] for i in range(len(chapter_indices) - 1)]
+  chapters += [novel_lines[chapter_indices[-1] + 1:]]
+  return chapters
+```
+
+:::{.callout-note}
+Don't get confused!
+
+* the variable `i` is local to each of the two list comprehensions, and its scope is limited to them. 
+* in the list comprehension for `chapters`, `i` is used to index the `chapter_indices` list; the indices used to slice 
+  `novel_lines` are *elements* of `chapter_indices` 
+:::
+
+
+:::{.callout-warning}
+Make sure to consider edge cases when iterating through data. When constructing chapters here, we want to make sure 
+that the first and final chapters will be processed correctly.
+:::
+
+:::{.callout-tip}
+Keep scripts tidy by grouping, in order,
+
+* imports at the top of the script
+* global variables (constants)
+* method definitions
+:::
+
+In the notebook:
+```python
+chapters = gb.list_by_chapter(novel_text)
+```
+
+
+
+## Caching files
+It is tedious to collect the book from its url everytime one needs to reload the notebook. Let us cache it into a local 
+file the first time we download it, and load the text from the local file for the rest.
+
+:::{.callout-note}
+As we are about to change an otherwise functional code, this could be a good time to update the git repository
+:::
+
+We will store the downloaded file in a `data` subfolder of `text_processing`. In the script, add
+
+```python
+import os
+
+```
+And we will modify `read_txt` to load the text from the cache file if it exists, and otherwise we will 
+read the text from the url, and cache it:
+```python
+def read_txt(url, file_name='pride_and_prejudice.txt', save_dir = os.path.join('text_preprocessing', 'data')): 
+    cache = os.path.join(save_dir, file_name)
+    if os.path.exists(cache):
+        with open(cache, encoding='utf8') as f:
+            text = f.read()
+    else:
+        not os.path.exists(save_dir) and os.mkdir(save_dir)
+        with urllib.request.urlopen(url) as f:
+            text = f.read().decode('utf8')
+        with open(cache, 'w', encoding='utf8') as f:
+            f.write(text)
+    return text
+```
+
+:::{.callout-note}
+Note that `f.read()` call from `urlopen` returns bytes; we need `decode('utf8')` to transform it to a text string.
+the `encoding='utf8'` ensure that files are read and written with the proper encoding.
+:::
+
+
+Reload the notebook, and modify the call to `read_txt` as follows:
+```python
+text = gb.read_txt(url)
+```
+After running the cell, you should see the cached `pride_and_prejudice.txt` file appear in a new `data` folder under `text_preprocessing`.
+Run the cell a second time. The execution time should be close to 0s.
+
+:::{.callout-note}
+* The default arguments `file_name` and `save_dir` allow both to list all the parameters that `read_text` depends on (as opposed to stating global
+ variables), and to provide a simple call to the method in most cases.
+* `os.path.join` allows to create a path from folder names, generally ending with a file name. This is practical for combining separate 
+  variables, but also because it conforms to the underlying operating system and path notation (using forward slashes for Mac and Linux, and 
+backslashes for Windows). 
+* the oneliner `not os.path.exists(save_dir) and os.mkdir(save_dir)` uses short-circuit evaluation with a side effect:
+ if `not os.path.exists(save_dir)` is true, then `os.mkdir(save_dir)` is evaluated (and executed); otherwise the full expression is 
+evaluated to false, without executing the second term `os.mkdir(save_dir)`. So this is equivalent to:
+  ```python
+  if not os.path.exists(save_dir):
+    os.mkdir(save_dir)
+  ```
+  Such oneliners may be hard to read, so it is best to limit their usage. In this case, it does prevent having a nested `if` block, which 
+  is not very readable either.
+* the `with` statement provides a context manager for file handles to HTTP or the filesystem. It takes care that file handles are 
+  properly closed whether or not the code in the context block exited properly.
+:::
+
+
+## Exercises
+### Git
+
+* Modify `.gitignore` to ignore the `data` and `.vscode` folders 
+* Unfold the git left-hand-side menu. In the `Commit` box, you should see that most if not all files have been modified (marked with `M`). Click on the name of the file to 
+inspect changes. These appear in the text editor as a temporary 'Working tree' file:
+  * the reference version appears on the left, and the modified version on the right
+  * removed blocks are highlighted in red, new blocks in green. They are aligned to ease comparison.
+* Create a new commit ('cache book text'), and push it to GitHub (with 'Sync changes'). Note that if your repository is private, you will need to authenticate with your ssh passphrase; look for an authentification field at the top of the screen.
+
+
+### Refactoring
+
+Refactoring refers to any operation that changes the code without altering its function. This notably includes: renaming variables and methods,
+ splitting methods or changing their signature, deleting code that is not used anymore. We will perform two such operations.
+
+#### Renaming variables or methods
+
+You can rename objects by selecting them, then clicking F2. Use this to reformat the global variable `chapter_pattern` in all caps.
+
+#### Extracting funcions
+
+Select the following block in `read_txt`
+```python
+not os.path.exists(save_dir) and os.mkdir(save_dir)
+with urllib.request.urlopen(url) as f:
+  text = f.read().decode('utf8')
+with open(cache, 'w', encoding='utf8') as f:
+  f.write(text)
+```
+Then right-click on it and select `Refactor`, then `Extract method` to create a method called `save_to_cache`

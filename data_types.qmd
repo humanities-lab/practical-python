@@ -1,0 +1,467 @@
+
+# Built-in types
+
+Strings like "Hello World!" are one of Python's built-in data types 
+(see [Python's data model](https://docs.python.org/3/reference/datamodel.html#) and [built-in types](https://docs.python.org/3/library/stdtypes.html#)). 
+Built-in data types have a defined behaviour in Python and can serve 
+as components of 
+more complex, user-defined types.
+
+Python is a *dynamically typed* programming language (see [type system concepts](https://typing.python.org/en/latest/spec/concepts.html)). In contrary to *statically typed* 
+languages like C++ and Java, the compiler does not check the *declared* type of variables, 
+but infers object types from their *values*, and then checks whether the used types are 
+allowed (for instance, in combination with variables of other types).
+
+<!-- It is possible to declare types for variables (as type *hints*), but not compulsory. -->
+<!-- Not having to declare types makes code more succint, but one must be aware of the underlying data types to  -->
+<!-- avoid confusion. We will look at a few examples of type mixups. -->
+<!---->
+<!-- ::: {.callout-note appearance="minimal"} -->
+<!-- # Concepts -->
+<!---->
+<!-- * built-in types -->
+<!-- * type hints -->
+<!-- * type errors -->
+<!-- ::: -->
+<!---->
+
+## Numeric types
+This includes:
+
+* *Integral* types: *integers* and *booleans* (booleans take a *True* or *False* value, which is equated with the integers *1* and *0*, making this type a subtype of integers)  
+* the *Real* or *float* type: for real numbers. They are represented by double-precision (64 bits) float numbers
+* the *Complex* types: for complex numbers, represented as a pair of float numbers.
+
+Open a Python REPL in VS Code and declare the following variables:
+
+```python
+a_bool = True
+an_int = 1
+a_float = 1.0
+```
+We can verify that all three variables have equal values. In the REPL, type:
+```python
+>>> a_bool == an_int
+True
+>>> an_int == a_float
+True
+```
+As booleans are a subtype of integers, we can also apply numeric operators to them. For instance:
+```python
+>>> a_bool + a_bool
+2
+```
+When combining values of different numeric types, the result is converted to the most specific type:
+```python
+>>> an_int + a_float
+2.0
+```
+Any Python object can be [tested for truth](https://docs.python.org/3/library/stdtypes.html#truth-value-testing), so 
+logical operators can also be applied to integers and floats (but the result of the operation is converted to the right type):
+
+```python
+>>> a_bool and a_bool
+True
+>>> a_bool and an_int
+1
+>>> a_bool and a_float
+1.0
+```
+
+Note that operators like `+`, `and`, but also comparison operators like `==`, are associative, so one can also write:
+
+```python
+>>> a_bool + an_int + a_float
+3.0
+>>> a_bool and an_int and a_float
+1.0
+>>> a_bool == an_int == a_float
+True
+```
+
+## Sequences
+
+[Sequences](https://docs.python.org/3/reference/datamodel.html#sequences) are indexable collections that are defined by their mutability and the types of the items they contain.
+
+* they have a built-in `len` method that returns their length 
+* their elements can be accessed by their (integer) index. 
+* subsequences can be extracted from them by slicing, using a start and end index.
+* one can iterate over elements in the sequence, by their index and/or by their elements
+
+### Strings
+Strings are immutable sequences of unicode *code points*, of the form U-xxxx, that correspond to a character. 
+
+In contrary to other programming languages, Python does not have a *character* type:
+
+* Python strings are seen as being constituted of strings of length 1 
+* Python string values can be marked either by single quotes or by double quotes, where other languages use single 
+  quotes to mark character values and double quotes for strings.
+
+```python
+>>> a_string = 'Hello World!'
+>>> len(a_string)
+12
+>>> a_string[0]
+'H'
+>>> a_string[0:2]
+'He'
+```
+
+Negative indices can be used to index from the end of the sequence:
+```python
+>>> a_string[-1]
+'!'
+```
+
+As strings are immutable, one cannot reassign their elements (they *do not support item assignment*):
+```python
+>>> a_string[-1] = '?'
+Traceback (most recent call last):
+  [...]
+TypeError: 'str' object does not support item assignment
+```
+
+But one can reassign the variable 'a_string', for instance as:
+```python
+>>> a_string = 'Hello World?'
+```
+<!-- One can also use slicing to change and reassign strings in practice: -->
+<!-- ```python -->
+<!-- >>> a_string = a_string[:-1] + '?' -->
+<!-- ``` -->
+
+
+
+
+::: {.callout-note}
+* indexing starts from 0
+* the end indices of slicing ranges are excluded from the slice (the slice `0:2` does not include the character at index 2 --- that is in fact the 3rd character since one indexes from 0).
+* implicitely (if they are not specified), the start index of a slice is 0, and the end index is the length of the sequence. 
+:::
+
+#### Changing and constructing strings
+
+The `+` operator is a concatenation operator in the context of strings:
+```python
+>>> a_string + a_string
+'Hello World?Hello World?'
+```
+
+There are several ways to alter strings; we will have to reassign the result to `a_string` since strings are not mutable. 
+Suppose that we would want to replace the question mark by an exclamation mark in `a_string` again. We can notably use:
+
+* slicing and concatenation: `a_string = a_string[:-1] + '!'`
+* slicing and string formatting: `a_string = f"{a_string[:-1]}!"`
+* slicing and the `join` function: `a_string = ''.join([a_string[:-1], '!'])`; here we join the substrings `a_string[:-1]` and `!` with the empty  string `''`.
+* the `replace` function: `a_string = a_string.replace('?', '!')`
+
+::: {.callout-note}
+* Which method to choose depends on the context, and on the kind of input and change. Formatting is naturally a better choice when aiming at constructing a message based on 
+variables, whereas the `join` function is useful for constructing a string from a list of substrings. 
+* Functions like `join` and `replace` are [built-in string functions](https://docs.python.org/3/library/stdtypes.html#string-methods). Other functions allow to split, change, or 
+  test strings is various ways. 
+:::
+
+
+#### String formatting
+`f"{a_string[:-1]}!"` is a so-called [f-string](https://docs.python.org/3/library/stdtypes.html#formatted-string-literals-f-strings). 
+F-strings can be used to combine other objects into strings. 
+
+By default, the Python documentation uses single quotes for string notations, but remember that both single quotes and double quotes are equally valid, as noted 
+also in the [Python style guide](https://peps.python.org/pep-0008/#string-quotes). Using double quotes for f-strings is practical if one expects to encounter 
+single quotes:
+
+```python
+>>> f"this variable's value is '{a_string}'"
+```
+If one wanted to use single quotes for the f-string, one would need to escape all the single quotes in the expression:
+
+```python
+>>> f'this variable\'s value is \'{a_string}\''
+```
+
+The reverse holds if one expects to encounter double quotes:
+```python
+>>> f'Computer: "{a_string}"'
+>>> f"Computer: \"{a_string}\""
+```
+One can apply functions to variables withing f-strings. For instance:
+
+```python
+>>> f"This variable's value is '{a_string}'. It is of type {type(a_string)} and length {len(a_string)}"
+"This variable's value is 'Hello World!'. It is of type <class 'str'> and length 12"
+```
+
+#### Formatting vs concatenation
+String concatenation with `+` only accepts string arguments,
+```python
+>>> "length: " + len(a_string)
+Traceback (most recent call last):
+  [...]
+TypeError: can only concatenate str (not "int") to str
+```
+
+In contrast, f-strings automatically convert its components to strings, making it a simpler choice for combining elements of different types.
+```python
+>>> f"length: {len(a_string)}" 
+'length: 12'
+```
+
+
+### Tuples
+
+Tuples are immutable sequences of elements of any type. They are defined by a comma-separated list of objects within parentheses:
+```python
+>>> a_tuple = (a_bool, a_string, 'etc.')
+```
+Tuples have a length, they can be indexed and sliced, but their elements can not be reassigned:
+```python
+>>> len(a_tuple)
+3
+>>> a_tuple[0]
+True
+>>> a_tuple[0] = False
+Traceback (most recent call last):
+  [...]
+TypeError: 'tuple' object does not support item assignment
+```
+
+Note however that mutable elements of tuples can be changed. For instance, a list `a_list` within `a_tuple = (a_bool, a_list)` can be modified after assignment to `a_tuple` 
+```python
+>>> a_list = []
+>>> a_tuple = (a_bool, a_list)
+>>> a_list.append(123)
+>>> a_tuple
+('Hello World!', [123])
+>>> a_tuple[1].remove(123)
+>>> a_tuple
+('Hello World!', [])
+```
+
+Tuples and Lists can be used interchangeably when mutability is not a concern. One would generally use tuples to make it explicit that the sequence is not meant to be altered.
+ Besides, tuples may be used as a return type by Python functions. For instance, the `enumerate` function, which is used to iterate over indexed elements in a sequence, returns 
+tuples of (index, element):
+
+```python
+>>> indexed_elt_tuples = list(enumerate(a_tuple))
+[(0, 'Hello World!'), (1, [])]
+```
+The `enumerate` function returns a generator, that needs to be converted to a `list` for directly accessing its elements. More commonly, one uses the function in a for-loop, 
+whereby the tuple elements are *unpacked* as follows:  
+```python
+>>> for i, elt in enumerate(a_tuple):
+...     print(i, elt)
+0 Hello World!
+1 []
+```
+
+Rather than:
+```python
+>>> for x in enumerate(a_tuple):
+...     print(x[0], x[1])
+0 Hello World!
+1 []
+```
+
+
+### Lists
+
+Lists are *mutable* sequences of elements of any type. They are defined by comma-separated elements between square parentheses:
+
+```python
+>>> a_list = [a_bool, a_string, 'etc.']
+```
+Unlike tuples, their elements can be reassigned:
+```python
+>>> a_list = [a_bool, a_string, 'etc.']
+>>> a_list[0]
+True
+>>> a_list[0] = False
+>>> a_list
+[False, 'Hello World!', 'etc.']
+```
+Elements can be added with the `append` function:
+```python
+>>> a_list.append(an_int) 
+>>> a_list
+[False, 'Hello World!', 'etc.', 1]
+```
+Lists can also be extended with other lists:
+```python
+>>> a_list.extend([1, 2, 3]) 
+>>> a_list
+[False, 'Hello World!', 'etc.', 1, 1, 2, 3]
+```
+
+Elements can be removed by value:
+```python
+>>> a_list.remove('etc.')
+>>> a_list
+[False, 'Hello World!', 1, 1, 2, 3]
+```
+or by index:
+```python
+>>> del a_list[2]
+>>> a_list
+[False, 'Hello World!', 1, 2, 3]
+```
+
+See [Mutable sequence types](https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types) for an overview. 
+
+Lists also implement common [sequence functions](https://docs.python.org/3/library/stdtypes.html#common-sequence-operations), for testing 
+membership or finding elements.
+
+#### Sorting
+
+Sorting is a common list operation, that does require that elements be comparable. 
+```python
+>>> a_list.sort()
+Traceback (most recent call last):
+  [...]
+TypeError: '<' not supported between instances of 'str' and 'bool'
+```
+Let us just keep the integers of `a_list` and sort it in reverse order
+```python
+>>> del a_list[:2]
+>>> a_list.sort(reverse=True)
+>>> a_list
+[3, 2, 1]
+```
+
+#### List comprehensions
+
+Lists are commonly constructed from other lists by filtering or function application. Typically, the result of filtering and/or processing the input list is returned 
+as a *list comprehension*, with the form `[x for x in iterable]`.
+
+Starting again from the mixed elements list, we could filter out the non-integer elements like this: 
+```python
+>>> a_mixed_list = [False, 'Hello World!', 1, 2, 3]
+>>> a_list = [elt for elt in a_mixed_list if type(elt) == int] 
+```
+
+## Sets
+
+Sets are *unordered* sequences of *unique* elements. Because they are not ordered, they cannot be indexed. They are useful for removing duplicates 
+and for set operations like `union`, `intersection` or `difference`.
+
+To remove duplicates, one can convert a list to a set, and convert the result back to a list when needed:
+```python
+>>> a_list *= 2         # this extends the list with itself once
+>>> a_list
+[1, 2, 3, 1, 2, 3]
+>>> a_set = set(a_list)
+>>> a_set 
+{1, 2, 3}
+>>> list(a_set)
+[1, 2, 3]
+```
+## Dictionaries
+
+Dictionaries *map* a set of *keys* to a set of *values*. The type of objects in the *keys* set can be any literal or immutable type (tuples are allowed as long 
+as all their elements are immutable too). There are no type restrictions for elements of the values set. We could for instance construct a dictionary 
+mapping the keys `2` and `b` to `a` and `3`, respectively:
+```python
+>>> a_dict =  {2: 'a', 'b': 3}
+```
+A dictionary may be constructed through a comprehension, for instance to store the operation results on the elements of a collection:
+```python
+>>> a_list = [False, 'Hello World!', 1, 1, 2, 3]
+>>> a_dict = {x: a_list.count(x) for x in a_list}
+>>> a_dict
+{False: 1, 'Hello World!': 1, 1: 2, 2: 1, 3: 1}
+```
+Dictionary values are indexed by keys:
+```python
+>>> a_dict['Hello World!']
+1
+```
+
+One can test membership of keys and values:
+```python
+>>> False in a_dict
+True
+>>> 1 in a_dict.values()
+True
+```
+
+Keys can be added with a value:
+```python
+>>> a_dict['Salut!'] = 2
+```
+Values can be changed:
+```python
+>>> a_dict['Salut!'] += 1
+```
+Keys can be removed:
+```python
+>>> del a_dict[False]
+```
+The `len` method returns the number of key-value pairs
+```python
+>>> len(a_dict)
+5
+```
+
+
+Dictionaries are primarily iterated through their keys. One can use the `items` function to directly access key-value pairs
+```python
+>>> list(a_dict)
+['Hello World!', 1, 2, 3, 'Salut!']
+>>> list(a_dict.items())
+[('Hello World!', 1), (1, 2), (2, 1), (3, 1), ('Salut!', 3)]
+```
+
+
+
+## Exercises
+
+### String slicing
+Can you make sense of the following assertion?
+```python
+a_string == a_string[:] == a_string[0:len(a_string)] 
+``` 
+
+### String methods
+Read through the [built-in string functions](https://docs.python.org/3/library/stdtypes.html#string-methods). 
+
+Reassign `a_string` from `'Hello World?'` to `'Hello World!'` using 
+
+* the `removesuffix` function
+* the `split` function
+
+### List comprehensions
+
+1. Convert all elements of the following list to strings and sort the result: `[False, 'Hello World!', 'etc.', 1, 1, 2, 3]`. 
+Save the result as `str_list`
+2. Use a list comprehension with an if/else statement to convert each element of `str_list` to 
+    * a number if it is numeric (look for string built-in functions, or type a `.` after string elements and pick a VS Code suggestion)  
+    * `-1` otherwise 
+
+::: {.callout-tip}
+For 2., type `if else in list comprehension` in your browser, and follow suggestions. AI-generated answers are generally good, as well as 
+answers from Stack Overflow. The [Stack Overflow page](https://stackoverflow.com/questions/4260280/if-else-in-a-list-comprehension) for this issue is 
+typical: 
+
+* you are the 2.2 millionth person to wonder about the issue
+* someone formulated a clear answer somewhere on the page 
+* there is additional information that you may find useful
+:::
+
+### Removing duplicates
+
+Given the list `[1, 2, 3, 1, 3, 3, 1]`, remove duplicates without using sets. Note that you do not need to literally remove elements from the 
+input list, but that you can also construct a new list from it.
+
+
+### Hashable keys
+
+Dictionaries store keys based on their hash value, so keys of different types (such *bool* and *int*) but with equal values will be resolved to 
+the same key. For instance:
+
+```python
+>>> a_list = [True, 'Hello World!', 1, 1, 2, 3]
+>>> a_dict = {x: a_list.count(x) for x in a_list}
+>>> a_dict
+{True: 3, 'Hello World!': 1, 2: 1, 3: 1}
+```
+Why is the first key `True` rather than `1`? Can you modify `a_list` to let this key be `1` instead?
