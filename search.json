@@ -1,0 +1,373 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Practical Python for the Humanities",
+    "section": "",
+    "text": "Preface\nThis is a hands-on course for semi-beginners in Python programming, with a focus on text applications in the Humanities.\nWe will use the Visual Studio Code IDE, as it allows to work both with scripts and notebooks in an OS-independent manner, and to extend one’s programming skills with software-development practices, such as version control and testing.\nThe course contains a refresher on built-in Python types, but otherwise assumes that one is familiar enough with Python to dive into practical applications.\nThe first application deals with text manipulation: we will download a project Gutenberg book as a text file and apply basic methods for preprocessing it.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "vscode.html",
+    "href": "vscode.html",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "",
+    "text": "1.1 Installing Python\nIn this session, we will set up Visual Studio Code for Python, and run a simple script that will allow us to introduce some Python concepts.\nCheck your python installation: from a terminal, type python --version. Install Python from python.org if needed.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "vscode.html#installing-python",
+    "href": "vscode.html#installing-python",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "",
+    "text": "Note\n\n\n\nIf installing Python on Windows, you can follow the installer’s invitation to disabling the path length limit.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "vscode.html#the-visual-studio-code-ide",
+    "href": "vscode.html#the-visual-studio-code-ide",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "1.2 The Visual Studio Code IDE",
+    "text": "1.2 The Visual Studio Code IDE\n\n1.2.1 Why using an IDE\nIntegrated Development Environments (IDE) bring together useful features for programming under a single user interface:\n\na text editor for writing/reading code and text files\ncoupling to execution environments such as Python virtual environments, for running code from the interface\nlanguage services, available as language extensions, for e.g., Python. This gives the user access to useful features for writing code: automatic code completion, code documentation, syntax highlighting, refactoring and code navigation.\na debugger, for executing a (failing) program step by step while allowing to inspect the value of the program’s variables\na testing environment for code testing\ncoupling to other services like git version control and GitHub.\n\nVisual Studio Code (VS Code) is a popular IDE (Integrated Development Environment). It was the first IDE to decouple language services from the development environment proper, allowing to work with different languages from a same environment.\nWhile the features listed above can also be accessed from a terminal, VS Code makes it simple to work with them together, and also allows us to work similarly regardless of our operating systems.\n\n\n1.2.2 Installing Visual Studio Code\nDownload Visual Studio Code from code.visualstudio.com.\nAfter installing and launching VS Code, you will be guided by a quick walkthrough, Get started with VS Code, prompting you to:\n\nUse AI features - we won’t use them here\nChoose your theme - the initial choice is basic, but more eye-pleasing themes can be installed later:\n\nfrom the menu: File &gt; Preferences &gt; Themes &gt; Color theme\nwith a short cut: Ctrl-K Ctrl-T\n\nRich support for all languages - clicking takes you to the extensions marketplace (Ctrl-Shift-X, or Extensions icon on the left-bar menu):\n\nenter ‘python’ in the search field\nselect the Python extension, with the description starting by Python language support\nand install the extension\n\n\nInstalling the Python extension starts a new walkthrough, Get started with Python development, inviting you to\n\nOpen or create a project folder: create a dedicated folder, e.g. practical-python, for this and following lessons.\nCreate a Python file: this opens a new file in the main window, with a provisory title ‘Untitled-1’\n\nin the file, type print(\"Hello World!\")\nclick Ctrl-S to save the file; save it as hello_world.py\n\nSelect or create a Python environment:\n\nclick on the Create environment button\nin the top window, select Venv as environment type: venv virtual environments use a built-in python package, in contrast to Conda, so they do not require an additional installation; besides, the environment’s files are stored in a project-local folder by default, and can be easily removed at the end of the project.\nselect a Python interpreter (the latest one if you have several versions) for the environment\nby default, the virtual environment is always called .venv (you only need one environment per project)\n\nRun and debug your Python file:\n\nselect/open hello_world.py - click on the right tab in the main editor window, or from the Explorer menu (top icon on the left bar)\nyou can verify that the correct environment is selected on the bottom right of the interface, it should appear as 3.xx.yy (.venv), where 3.xx.yy is your Python version.\nto run hello_world.py, click on the triangle/arrow icon on the top right of the interface. This will launch a terminal, execute the script with the appropriate command for your operating system, and print the script’s output to the terminal.\n\n\n\n\n\n\n\n\nTip\n\n\n\n\nyou can always return to a walkthrough: the ones that you have visited appear on the welcome page when you launch VS Code, and they are also listed under the top menu bar: Help &gt; Welcome\nthe Command Palette is a command search bar. It is invoked with Ctrl-Shift-P or F1\nVS Code has many functionalities, many of which are associated to a keyboard shortcut. If you only want to remember one, let it be Ctrl-Shift-P (or F1). The second one to remember is Ctrl-K Ctrl-R, for an overview of keyboard shortcuts.\nnot all functionalities are directly available in all circumstances, as their availability may depend on which VS Code window is active at a particular time (explorer, text editor, terminal, etc.)\nsome commands launch a pop-up window at the top of the interface. Press Esc to close it.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "vscode.html#activating-the-python-environment-from-the-terminal",
+    "href": "vscode.html#activating-the-python-environment-from-the-terminal",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "1.3 Activating the Python environment from the terminal",
+    "text": "1.3 Activating the Python environment from the terminal\nWe will need to use the terminal for installing additional Python libraries. Our local Python environment needs to be activated before installing these libraries.\n\n1.3.1 Mac / Linux / Windows with Git Bash\nUsing the command palette, select or type Python: Create Terminal to open a terminal where the Python environment is already activated.\nAlternatively, one can open a bash terminal with Create New Terminal (With Profile) and select bash (or Git Bash). In the terminal, activate the Python environment with:\nsource .venv/bin/activate\n\n\n1.3.2 Windows PowerShell\nOpen a PS terminal from the command palette with Create New Terminal (With Profile) and select PowerShell.\nIn the terminal, type\n.\\.venv\\Scripts\\Activate.ps1\n\n\n\n\n\n\nNote\n\n\n\nIf this fails with an error stating that the file “cannot be loaded because running scripts is disabled on this system”, type Set-ExecutionPolicy Unrestricted -Scope Process in the terminal and retry.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "vscode.html#jupyter-notebooks-in-vs-code",
+    "href": "vscode.html#jupyter-notebooks-in-vs-code",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "1.4 Jupyter notebooks in VS Code",
+    "text": "1.4 Jupyter notebooks in VS Code\nInstall jupyter in your .venv python environment: open a terminal; ensure that the environment is activated (the command line should start with (.venv)), and type:\npip install jupyter\nCreate a jupyter notebook, hello.ipynb, and select the kernel button on the top right corner of the notebook. Choose successively: Select Another Kernel &gt; Python environments &gt; .venv",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "vscode.html#git-and-github-in-vs-code",
+    "href": "vscode.html#git-and-github-in-vs-code",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "1.5 Git and GitHub in VS Code",
+    "text": "1.5 Git and GitHub in VS Code\nLet us set up a repository to record code and notebooks at different stages.\n\n1.5.1 Project structure\nLet us first set up a basic structure for the project:\n\nCreate a quickstart folder and move the starter script and notebook under it\nleave the .venv folder at the root of the directory.\nadd a new file .gitignore at the root of the directory, to specify git exclusion patterns. Add the following lines to it:\n.venv\n.vscode\n*.pyc  \nadd a README.md file, with the following content for instance:\n# Practical Python for the Humanities\n\n\n\n1.5.2 Signing in to GitHub\nOpen the Accounts menu at the bottom left of the interface, and select Backup and Sync settings; sign in to GitHub, authorizing VSCode to access your GitHub account. Now return to VSCode, your GitHub username should appear in the Accounts menu.\n\n\n1.5.3 ssh setup\nWe need to setup an SSH (Secure-Shell Protocol) connection between the local repository and GitHub\nCheck if you already have an ssh keypair; from a bash or PS terminal, type:\ncat ~\\.ssh\\id_ed25519.pub\nIf this outputs a line starting with ssh-ed25519, you have a keypair. You can copy the line (this is your public key) for the next step.\nOtherwise, generate an ssh keypair with ssh-keygen from the terminal:\nssh-keygen -t ed25519 -C \"work\"\nReplace ‘work’ by any comment that identifies your laptop.\nAdd the public key to your GitHub account:\n\nlogin to GitHub\nselect your account menu on the top-right of the page\nselect Settings, then on the left-hand-side menu, SSH and GPG keys\nclick on New SSH key: paste the public key in the Key field, and add the “work” or your own identifier to the Title field.\n\n\n\n1.5.4 Initial commit\nToggle the source-control menu (Ctrl-Shift-G), and\n\nclick on Initialize repository. The changes are set to untracked (U). You can choose to stage each file individually, or stage all files together when committing.\nEnter Initial commit as message, then click on Commit.\nSelect Publish Branch. The name of the repository is set to the VSCode project folder name, which is the best default. You can choose to create a public or a private repository.\n\nThe Graph submenu gives an overview of commits.\nOn the bottom left of the VSCode window, click on main, then hover over main or origin/main and select the GitHub icon to open the repository in your browser.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "vscode.html#exercises",
+    "href": "vscode.html#exercises",
+    "title": "1  Working with Python in Visual Studio Code",
+    "section": "1.6 Exercises",
+    "text": "1.6 Exercises\n\n1.6.1 The left menu bar\nClick in turn on each of the 6 icons on the (top of the) left menu bar to find out what it does, and fold each of them back by clicking on them again.\n\n\n1.6.2 Command palette\nOpen the command palette, and search for python, for python-related commands.\n\nTry out Start Native Python REPL, and print Hello World! in the REPL.\nNow use the command palette again, but this time to create a new file, and save it as hello_world_v2.py. Leave it empty for now.\nUse the command palette to create a new venv-based python environment, but name it .venv2. What happens when you try to do that, and why?\n\n\n\n1.6.3 Themes\nI find none of the basic VS Code themes particularly pleasant. Browse online to vscodethemes.com:\n\nselect Python on the top bar menu, to see how different themes highlight Python syntax.\nclick on the light icon next on the top bar menu, if you prefer light or dark themes\nclick on one theme that you like, then select Open with VS Code. If nothing happens, take note of the theme’s name and …\nhead back to VS Code, open the Extensions Marketplace, and enter the theme’s name.\nselect the theme’s extension, and click on Install\n\n\n\n1.6.4 Syntax highlighting\nEdit ‘hello_world_v2.py’ created above and add the following content to it:\nmessage = \"Hello world!\"\nprint(message)  \n\nRun the file and make sure its output is correct.\nNow replace one of the double quotes by a single quote in “Hello World!”. The string should be highlighted as a result. Hover over it for information. What happens when you run the script?\nWithout correcting the error, insert a few blank spaces to the left of message on the first line. What happens?\nNow add a typo to one of the instances of ‘message’. What happens now? If you click on the mention that is highlighted, you should see a bulb icon appear; clicking on it should list correction suggestions (you can also directly type Ctrl-. after clicking on the mention).\n\n\n\n1.6.5 Python formatter\nPython formatters increase the readability of the code by enforcing styling recommendations. They can be installed as extensions.\nInstall for instance Black Formatter, then select hello_world_v2.py. Add extra blanks around the = sign, and extra lines at the beginning and end of the file. Run the formatter with Ctrl-Shift-I.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Working with Python in Visual Studio Code</span>"
+    ]
+  },
+  {
+    "objectID": "data_types.html",
+    "href": "data_types.html",
+    "title": "2  Built-in types",
+    "section": "",
+    "text": "2.1 Numeric types\nStrings like “Hello World!” are one of Python’s built-in data types (see Python’s data model and built-in types). Built-in data types have a defined behaviour in Python and can serve as components of more complex, user-defined types.\nPython is a dynamically typed programming language (see type system concepts). In contrary to statically typed languages like C++ and Java, the compiler does not check the declared type of variables, but infers object types from their values, and then checks whether the used types are allowed (for instance, in combination with variables of other types).\nThis includes:\nOpen a Python REPL in VS Code and declare the following variables:\nWe can verify that all three variables have equal values. In the REPL, type:\nAs booleans are a subtype of integers, we can also apply numeric operators to them. For instance:\nWhen combining values of different numeric types, the result is converted to the most specific type:\nAny Python object can be tested for truth, so logical operators can also be applied to integers and floats (but the result of the operation is converted to the right type):\nNote that operators like +, and, but also comparison operators like ==, are associative, so one can also write:",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Built-in types</span>"
+    ]
+  },
+  {
+    "objectID": "data_types.html#numeric-types",
+    "href": "data_types.html#numeric-types",
+    "title": "2  Built-in types",
+    "section": "",
+    "text": "Integral types: integers and booleans (booleans take a True or False value, which is equated with the integers 1 and 0, making this type a subtype of integers)\n\nthe Real or float type: for real numbers. They are represented by double-precision (64 bits) float numbers\nthe Complex types: for complex numbers, represented as a pair of float numbers.\n\n\na_bool = True\nan_int = 1\na_float = 1.0\n\n&gt;&gt;&gt; a_bool == an_int\nTrue\n&gt;&gt;&gt; an_int == a_float\nTrue\n\n&gt;&gt;&gt; a_bool + a_bool\n2\n\n&gt;&gt;&gt; an_int + a_float\n2.0\n\n&gt;&gt;&gt; a_bool and a_bool\nTrue\n&gt;&gt;&gt; a_bool and an_int\n1\n&gt;&gt;&gt; a_bool and a_float\n1.0\n\n&gt;&gt;&gt; a_bool + an_int + a_float\n3.0\n&gt;&gt;&gt; a_bool and an_int and a_float\n1.0\n&gt;&gt;&gt; a_bool == an_int == a_float\nTrue",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Built-in types</span>"
+    ]
+  },
+  {
+    "objectID": "data_types.html#sequences",
+    "href": "data_types.html#sequences",
+    "title": "2  Built-in types",
+    "section": "2.2 Sequences",
+    "text": "2.2 Sequences\nSequences are indexable collections that are defined by their mutability and the types of the items they contain.\n\nthey have a built-in len method that returns their length\ntheir elements can be accessed by their (integer) index.\nsubsequences can be extracted from them by slicing, using a start and end index.\none can iterate over elements in the sequence, by their index and/or by their elements\n\n\n2.2.1 Strings\nStrings are immutable sequences of unicode code points, of the form U-xxxx, that correspond to a character.\nIn contrary to other programming languages, Python does not have a character type:\n\nPython strings are seen as being constituted of strings of length 1\nPython string values can be marked either by single quotes or by double quotes, where other languages use single quotes to mark character values and double quotes for strings.\n\n&gt;&gt;&gt; a_string = 'Hello World!'\n&gt;&gt;&gt; len(a_string)\n12\n&gt;&gt;&gt; a_string[0]\n'H'\n&gt;&gt;&gt; a_string[0:2]\n'He'\nNegative indices can be used to index from the end of the sequence:\n&gt;&gt;&gt; a_string[-1]\n'!'\nAs strings are immutable, one cannot reassign their elements (they do not support item assignment):\n&gt;&gt;&gt; a_string[-1] = '?'\nTraceback (most recent call last):\n  [...]\nTypeError: 'str' object does not support item assignment\nBut one can reassign the variable ‘a_string’, for instance as:\n&gt;&gt;&gt; a_string = 'Hello World?'\n\n\n\n\n\n\n\n\n\n\nNote\n\n\n\n\nindexing starts from 0\nthe end indices of slicing ranges are excluded from the slice (the slice 0:2 does not include the character at index 2 — that is in fact the 3rd character since one indexes from 0).\nimplicitely (if they are not specified), the start index of a slice is 0, and the end index is the length of the sequence.\n\n\n\n\n2.2.1.1 Changing and constructing strings\nThe + operator is a concatenation operator in the context of strings:\n&gt;&gt;&gt; a_string + a_string\n'Hello World?Hello World?'\nThere are several ways to alter strings; we will have to reassign the result to a_string since strings are not mutable. Suppose that we would want to replace the question mark by an exclamation mark in a_string again. We can notably use:\n\nslicing and concatenation: a_string = a_string[:-1] + '!'\nslicing and string formatting: a_string = f\"{a_string[:-1]}!\"\nslicing and the join function: a_string = ''.join([a_string[:-1], '!']); here we join the substrings a_string[:-1] and ! with the empty string ''.\nthe replace function: a_string = a_string.replace('?', '!')\n\n\n\n\n\n\n\nNote\n\n\n\n\nWhich method to choose depends on the context, and on the kind of input and change. Formatting is naturally a better choice when aiming at constructing a message based on variables, whereas the join function is useful for constructing a string from a list of substrings.\nFunctions like join and replace are built-in string functions. Other functions allow to split, change, or test strings is various ways.\n\n\n\n\n\n2.2.1.2 String formatting\nf\"{a_string[:-1]}!\" is a so-called f-string. F-strings can be used to combine other objects into strings.\nBy default, the Python documentation uses single quotes for string notations, but remember that both single quotes and double quotes are equally valid, as noted also in the Python style guide. Using double quotes for f-strings is practical if one expects to encounter single quotes:\n&gt;&gt;&gt; f\"this variable's value is '{a_string}'\"\nIf one wanted to use single quotes for the f-string, one would need to escape all the single quotes in the expression:\n&gt;&gt;&gt; f'this variable\\'s value is \\'{a_string}\\''\nThe reverse holds if one expects to encounter double quotes:\n&gt;&gt;&gt; f'Computer: \"{a_string}\"'\n&gt;&gt;&gt; f\"Computer: \\\"{a_string}\\\"\"\nOne can apply functions to variables withing f-strings. For instance:\n&gt;&gt;&gt; f\"This variable's value is '{a_string}'. It is of type {type(a_string)} and length {len(a_string)}\"\n\"This variable's value is 'Hello World!'. It is of type &lt;class 'str'&gt; and length 12\"\n\n\n2.2.1.3 Formatting vs concatenation\nString concatenation with + only accepts string arguments,\n&gt;&gt;&gt; \"length: \" + len(a_string)\nTraceback (most recent call last):\n  [...]\nTypeError: can only concatenate str (not \"int\") to str\nIn contrast, f-strings automatically convert its components to strings, making it a simpler choice for combining elements of different types.\n&gt;&gt;&gt; f\"length: {len(a_string)}\" \n'length: 12'\n\n\n\n2.2.2 Tuples\nTuples are immutable sequences of elements of any type. They are defined by a comma-separated list of objects within parentheses:\n&gt;&gt;&gt; a_tuple = (a_bool, a_string, 'etc.')\nTuples have a length, they can be indexed and sliced, but their elements can not be reassigned:\n&gt;&gt;&gt; len(a_tuple)\n3\n&gt;&gt;&gt; a_tuple[0]\nTrue\n&gt;&gt;&gt; a_tuple[0] = False\nTraceback (most recent call last):\n  [...]\nTypeError: 'tuple' object does not support item assignment\nNote however that mutable elements of tuples can be changed. For instance, a list a_list within a_tuple = (a_bool, a_list) can be modified after assignment to a_tuple\n&gt;&gt;&gt; a_list = []\n&gt;&gt;&gt; a_tuple = (a_bool, a_list)\n&gt;&gt;&gt; a_list.append(123)\n&gt;&gt;&gt; a_tuple\n('Hello World!', [123])\n&gt;&gt;&gt; a_tuple[1].remove(123)\n&gt;&gt;&gt; a_tuple\n('Hello World!', [])\nTuples and Lists can be used interchangeably when mutability is not a concern. One would generally use tuples to make it explicit that the sequence is not meant to be altered. Besides, tuples may be used as a return type by Python functions. For instance, the enumerate function, which is used to iterate over indexed elements in a sequence, returns tuples of (index, element):\n&gt;&gt;&gt; indexed_elt_tuples = list(enumerate(a_tuple))\n[(0, 'Hello World!'), (1, [])]\nThe enumerate function returns a generator, that needs to be converted to a list for directly accessing its elements. More commonly, one uses the function in a for-loop, whereby the tuple elements are unpacked as follows:\n&gt;&gt;&gt; for i, elt in enumerate(a_tuple):\n...     print(i, elt)\n0 Hello World!\n1 []\nRather than:\n&gt;&gt;&gt; for x in enumerate(a_tuple):\n...     print(x[0], x[1])\n0 Hello World!\n1 []\n\n\n2.2.3 Lists\nLists are mutable sequences of elements of any type. They are defined by comma-separated elements between square parentheses:\n&gt;&gt;&gt; a_list = [a_bool, a_string, 'etc.']\nUnlike tuples, their elements can be reassigned:\n&gt;&gt;&gt; a_list = [a_bool, a_string, 'etc.']\n&gt;&gt;&gt; a_list[0]\nTrue\n&gt;&gt;&gt; a_list[0] = False\n&gt;&gt;&gt; a_list\n[False, 'Hello World!', 'etc.']\nElements can be added with the append function:\n&gt;&gt;&gt; a_list.append(an_int) \n&gt;&gt;&gt; a_list\n[False, 'Hello World!', 'etc.', 1]\nLists can also be extended with other lists:\n&gt;&gt;&gt; a_list.extend([1, 2, 3]) \n&gt;&gt;&gt; a_list\n[False, 'Hello World!', 'etc.', 1, 1, 2, 3]\nElements can be removed by value:\n&gt;&gt;&gt; a_list.remove('etc.')\n&gt;&gt;&gt; a_list\n[False, 'Hello World!', 1, 1, 2, 3]\nor by index:\n&gt;&gt;&gt; del a_list[2]\n&gt;&gt;&gt; a_list\n[False, 'Hello World!', 1, 2, 3]\nSee Mutable sequence types for an overview.\nLists also implement common sequence functions, for testing membership or finding elements.\n\n2.2.3.1 Sorting\nSorting is a common list operation, that does require that elements be comparable.\n&gt;&gt;&gt; a_list.sort()\nTraceback (most recent call last):\n  [...]\nTypeError: '&lt;' not supported between instances of 'str' and 'bool'\nLet us just keep the integers of a_list and sort it in reverse order\n&gt;&gt;&gt; del a_list[:2]\n&gt;&gt;&gt; a_list.sort(reverse=True)\n&gt;&gt;&gt; a_list\n[3, 2, 1]\n\n\n2.2.3.2 List comprehensions\nLists are commonly constructed from other lists by filtering or function application. Typically, the result of filtering and/or processing the input list is returned as a list comprehension, with the form [x for x in iterable].\nStarting again from the mixed elements list, we could filter out the non-integer elements like this:\n&gt;&gt;&gt; a_mixed_list = [False, 'Hello World!', 1, 2, 3]\n&gt;&gt;&gt; a_list = [elt for elt in a_mixed_list if type(elt) == int]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Built-in types</span>"
+    ]
+  },
+  {
+    "objectID": "data_types.html#sets",
+    "href": "data_types.html#sets",
+    "title": "2  Built-in types",
+    "section": "2.3 Sets",
+    "text": "2.3 Sets\nSets are unordered sequences of unique elements. Because they are not ordered, they cannot be indexed. They are useful for removing duplicates and for set operations like union, intersection or difference.\nTo remove duplicates, one can convert a list to a set, and convert the result back to a list when needed:\n&gt;&gt;&gt; a_list *= 2         # this extends the list with itself once\n&gt;&gt;&gt; a_list\n[1, 2, 3, 1, 2, 3]\n&gt;&gt;&gt; a_set = set(a_list)\n&gt;&gt;&gt; a_set \n{1, 2, 3}\n&gt;&gt;&gt; list(a_set)\n[1, 2, 3]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Built-in types</span>"
+    ]
+  },
+  {
+    "objectID": "data_types.html#dictionaries",
+    "href": "data_types.html#dictionaries",
+    "title": "2  Built-in types",
+    "section": "2.4 Dictionaries",
+    "text": "2.4 Dictionaries\nDictionaries map a set of keys to a set of values. The type of objects in the keys set can be any literal or immutable type (tuples are allowed as long as all their elements are immutable too). There are no type restrictions for elements of the values set. We could for instance construct a dictionary mapping the keys 2 and b to a and 3, respectively:\n&gt;&gt;&gt; a_dict =  {2: 'a', 'b': 3}\nA dictionary may be constructed through a comprehension, for instance to store the operation results on the elements of a collection:\n&gt;&gt;&gt; a_list = [False, 'Hello World!', 1, 1, 2, 3]\n&gt;&gt;&gt; a_dict = {x: a_list.count(x) for x in a_list}\n&gt;&gt;&gt; a_dict\n{False: 1, 'Hello World!': 1, 1: 2, 2: 1, 3: 1}\nDictionary values are indexed by keys:\n&gt;&gt;&gt; a_dict['Hello World!']\n1\nOne can test membership of keys and values:\n&gt;&gt;&gt; False in a_dict\nTrue\n&gt;&gt;&gt; 1 in a_dict.values()\nTrue\nKeys can be added with a value:\n&gt;&gt;&gt; a_dict['Salut!'] = 2\nValues can be changed:\n&gt;&gt;&gt; a_dict['Salut!'] += 1\nKeys can be removed:\n&gt;&gt;&gt; del a_dict[False]\nThe len method returns the number of key-value pairs\n&gt;&gt;&gt; len(a_dict)\n5\nDictionaries are primarily iterated through their keys. One can use the items function to directly access key-value pairs\n&gt;&gt;&gt; list(a_dict)\n['Hello World!', 1, 2, 3, 'Salut!']\n&gt;&gt;&gt; list(a_dict.items())\n[('Hello World!', 1), (1, 2), (2, 1), (3, 1), ('Salut!', 3)]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Built-in types</span>"
+    ]
+  },
+  {
+    "objectID": "data_types.html#exercises",
+    "href": "data_types.html#exercises",
+    "title": "2  Built-in types",
+    "section": "2.5 Exercises",
+    "text": "2.5 Exercises\n\n2.5.1 String slicing\nCan you make sense of the following assertion?\na_string == a_string[:] == a_string[0:len(a_string)] \n\n\n2.5.2 String methods\nRead through the built-in string functions.\nReassign a_string from 'Hello World?' to 'Hello World!' using\n\nthe removesuffix function\nthe split function\n\n\n\n2.5.3 List comprehensions\n\nConvert all elements of the following list to strings and sort the result: [False, 'Hello World!', 'etc.', 1, 1, 2, 3]. Save the result as str_list\nUse a list comprehension with an if/else statement to convert each element of str_list to\n\na number if it is numeric (look for string built-in functions, or type a . after string elements and pick a VS Code suggestion)\n\n-1 otherwise\n\n\n\n\n\n\n\n\nTip\n\n\n\nFor 2., type if else in list comprehension in your browser, and follow suggestions. AI-generated answers are generally good, as well as answers from Stack Overflow. The Stack Overflow page for this issue is typical:\n\nyou are the 2.2 millionth person to wonder about the issue\nsomeone formulated a clear answer somewhere on the page\nthere is additional information that you may find useful\n\n\n\n\n\n2.5.4 Removing duplicates\nGiven the list [1, 2, 3, 1, 3, 3, 1], remove duplicates without using sets. Note that you do not need to literally remove elements from the input list, but that you can also construct a new list from it.\n\n\n2.5.5 Hashable keys\nDictionaries store keys based on their hash value, so keys of different types (such bool and int) but with equal values will be resolved to the same key. For instance:\n&gt;&gt;&gt; a_list = [True, 'Hello World!', 1, 1, 2, 3]\n&gt;&gt;&gt; a_dict = {x: a_list.count(x) for x in a_list}\n&gt;&gt;&gt; a_dict\n{True: 3, 'Hello World!': 1, 2: 1, 3: 1}\nWhy is the first key True rather than 1? Can you modify a_list to let this key be 1 instead?",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Built-in types</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html",
+    "href": "text_preprocessing.html",
+    "title": "3  Reading and writing text files",
+    "section": "",
+    "text": "3.1 Setup\nWe will download a book from Project Gutenberg, Pride and prejudice and shape it for future processing.\nWe will use both a python script and a notebook: the script for recording reusable methods, and the notebook for exploratory and interactive work.\nCreate a folder called text_processing in the project workspace, with the following structure:\nMake sure that local .venv python environment is activated.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html#setup",
+    "href": "text_preprocessing.html#setup",
+    "title": "3  Reading and writing text files",
+    "section": "",
+    "text": "text_processing/\n  |\n  |-- __init__.py\n  |-- gutenberg.py\n  |-- pride_and_prejudice.ipynb",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html#reading-from-the-web-with-urllib.request",
+    "href": "text_preprocessing.html#reading-from-the-web-with-urllib.request",
+    "title": "3  Reading and writing text files",
+    "section": "3.2 Reading from the web with urllib.request",
+    "text": "3.2 Reading from the web with urllib.request\nIn the script, define a function to return the text from a given url:\nimport urllib.request\n\ndef read_txt(url):\n  with urllib.request.urlopen(url) as f:\n    text = f.read().decode('utf8') \n    return text\nIn the notebook, import the read_txt method, define the url for Pride and prejudice, and print the beginning of the text:\nimport gutenberg as gb\n\nurl = \"https://www.gutenberg.org/ebooks/1342.txt.utf-8\"\ntext = gb.read_txt(url)\nprint(text[:300])\n\n\n\n\n\n\nNoteExercise\n\n\n\nHow would you go about printing the last 300 characters of the text?",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html#transforming-and-filtering-with-list-comprehensions",
+    "href": "text_preprocessing.html#transforming-and-filtering-with-list-comprehensions",
+    "title": "3  Reading and writing text files",
+    "section": "3.3 Transforming and filtering with list comprehensions",
+    "text": "3.3 Transforming and filtering with list comprehensions\nLet us try to isolate the text of the novel, looking for its start and end. One way to do it consists in splitting lines, and listing the start of the first lines.\nlines = text.splitlines() \nline_starts = [line[:50] for line in lines]\nline_starts[:30]\nThe start of the novel is marked by '*** START' (at the beginning of a line)\nLet us look for lines with ‘END’ in them:\nendlines = [line for line in lines if 'END' in line]\nendlines\nThis yields:\n['                                  END',\n '*** END OF THE PROJECT GUTENBERG EBOOK PRIDE AND PREJUDICE ***',\n 'where we have not received written confirmation of compliance. To SEND']\nWe will take the line starting with *** END as marking the end of the novel.\nIn the script, define\ndef list_novel_lines(txt):\n  lines = txt.splitlines()\n  start_index = [i for i, line in enumerate(lines) if line.startswith('*** START')][0]\n  end_index = [i for i, line in enumerate(lines) if line.startswith('*** END')][0]\n  novel = lines[start_index + 1:end_index]\n  return novel\nIn the notebook:\nnovel_lines = gb.list_novel_lines(text)\n\n\n\n\n\n\nWarning\n\n\n\nIt is necessary to restart the notebook every time a change is made to the python script. You can progressively remove cells that you do not need anymore (as long as they do not define variables used in other cells).\n\n\nAnd try:\nnovel_lines[:15]\nand\nnovel_lines[len(novel_lines) - 15:]",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html#regular-expressions-and-text-formatting",
+    "href": "text_preprocessing.html#regular-expressions-and-text-formatting",
+    "title": "3  Reading and writing text files",
+    "section": "3.4 Regular expressions and text formatting",
+    "text": "3.4 Regular expressions and text formatting\nThe text still includes a preface, a table of contents and illustrations. Let us isolate the text of the different chapters, so that the output is a list of lists, where each element in the top list is a list of chapter lines. We will:\n\nfind chapter heading lines\nfind the indices of these chapter headings\nslice the novel lines per chapter\n\nIt is useful here to browse directly through the online text: all chapter headings except the first one are lines starting with CHAPTER XX., where XX is a roman numeral. The first chapter heading is part of an illustration, we can take the end line Chapter I.] as chapter heading.\nLet us define a generic regular expression pattern to capture these headings, using the re library. In the script:\nimport re \n\nchapter_pattern = re.compile(r\"chapter [IVXL]+\\.\\]*\", flags=re.I)\nChapter heading lines are those that match this expression. We will iterate through the novel’s lines to find the indices of matching lines, and then iterate through these indices to slice the novel’s lines, excluding the chapter headings. The last chapter content is added separately, as it is not ended by a following chapter.\ndef list_by_chapter(novel_lines):\n  chapter_indices = [i for i, line in enumerate(novel_lines) if re.match(chapter_pattern, line)]\n  chapters = [novel_lines[chapter_indices[i] + 1:chapter_indices[i+1]] for i in range(len(chapter_indices) - 1)]\n  chapters += [novel_lines[chapter_indices[-1] + 1:]]\n  return chapters\n\n\n\n\n\n\nNote\n\n\n\nDon’t get confused!\n\nthe variable i is local to each of the two list comprehensions, and its scope is limited to them.\nin the list comprehension for chapters, i is used to index the chapter_indices list; the indices used to slice novel_lines are elements of chapter_indices\n\n\n\n\n\n\n\n\n\nWarning\n\n\n\nMake sure to consider edge cases when iterating through data. When constructing chapters here, we want to make sure that the first and final chapters will be processed correctly.\n\n\n\n\n\n\n\n\nTip\n\n\n\nKeep scripts tidy by grouping, in order,\n\nimports at the top of the script\nglobal variables (constants)\nmethod definitions\n\n\n\nIn the notebook:\nchapters = gb.list_by_chapter(novel_text)",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html#caching-files",
+    "href": "text_preprocessing.html#caching-files",
+    "title": "3  Reading and writing text files",
+    "section": "3.5 Caching files",
+    "text": "3.5 Caching files\nIt is tedious to collect the book from its url everytime one needs to reload the notebook. Let us cache it into a local file the first time we download it, and load the text from the local file for the rest.\n\n\n\n\n\n\nNote\n\n\n\nAs we are about to change an otherwise functional code, this could be a good time to update the git repository\n\n\nWe will store the downloaded file in a data subfolder of text_processing. In the script, add\nimport os\nAnd we will modify read_txt to load the text from the cache file if it exists, and otherwise we will read the text from the url, and cache it:\ndef read_txt(url, file_name='pride_and_prejudice.txt', save_dir = os.path.join('text_preprocessing', 'data')): \n    cache = os.path.join(save_dir, file_name)\n    if os.path.exists(cache):\n        with open(cache, encoding='utf8') as f:\n            text = f.read()\n    else:\n        not os.path.exists(save_dir) and os.mkdir(save_dir)\n        with urllib.request.urlopen(url) as f:\n            text = f.read().decode('utf8')\n        with open(cache, 'w', encoding='utf8') as f:\n            f.write(text)\n    return text\n\n\n\n\n\n\nNote\n\n\n\nNote that f.read() call from urlopen returns bytes; we need decode('utf8') to transform it to a text string. the encoding='utf8' ensure that files are read and written with the proper encoding.\n\n\nReload the notebook, and modify the call to read_txt as follows:\ntext = gb.read_txt(url)\nAfter running the cell, you should see the cached pride_and_prejudice.txt file appear in a new data folder under text_preprocessing. Run the cell a second time. The execution time should be close to 0s.\n\n\n\n\n\n\nNote\n\n\n\n\nThe default arguments file_name and save_dir allow both to list all the parameters that read_text depends on (as opposed to stating global variables), and to provide a simple call to the method in most cases.\nos.path.join allows to create a path from folder names, generally ending with a file name. This is practical for combining separate variables, but also because it conforms to the underlying operating system and path notation (using forward slashes for Mac and Linux, and backslashes for Windows).\nthe oneliner not os.path.exists(save_dir) and os.mkdir(save_dir) uses short-circuit evaluation with a side effect: if not os.path.exists(save_dir) is true, then os.mkdir(save_dir) is evaluated (and executed); otherwise the full expression is evaluated to false, without executing the second term os.mkdir(save_dir). So this is equivalent to:\nif not os.path.exists(save_dir):\n  os.mkdir(save_dir)\nSuch oneliners may be hard to read, so it is best to limit their usage. In this case, it does prevent having a nested if block, which is not very readable either.\nthe with statement provides a context manager for file handles to HTTP or the filesystem. It takes care that file handles are properly closed whether or not the code in the context block exited properly.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing.html#exercises",
+    "href": "text_preprocessing.html#exercises",
+    "title": "3  Reading and writing text files",
+    "section": "3.6 Exercises",
+    "text": "3.6 Exercises\n\n3.6.1 Git\n\nModify .gitignore to ignore the data and .vscode folders\nUnfold the git left-hand-side menu. In the Commit box, you should see that most if not all files have been modified (marked with M). Click on the name of the file to inspect changes. These appear in the text editor as a temporary ‘Working tree’ file:\n\nthe reference version appears on the left, and the modified version on the right\nremoved blocks are highlighted in red, new blocks in green. They are aligned to ease comparison.\n\nCreate a new commit (‘cache book text’), and push it to GitHub (with ‘Sync changes’). Note that if your repository is private, you will need to authenticate with your ssh passphrase; look for an authentification field at the top of the screen.\n\n\n\n3.6.2 Refactoring\nRefactoring refers to any operation that changes the code without altering its function. This notably includes: renaming variables and methods, splitting methods or changing their signature, deleting code that is not used anymore. We will perform two such operations.\n\n3.6.2.1 Renaming variables or methods\nYou can rename objects by selecting them, then clicking F2. Use this to reformat the global variable chapter_pattern in all caps.\n\n\n3.6.2.2 Extracting funcions\nSelect the following block in read_txt\nnot os.path.exists(save_dir) and os.mkdir(save_dir)\nwith urllib.request.urlopen(url) as f:\n  text = f.read().decode('utf8')\nwith open(cache, 'w', encoding='utf8') as f:\n  f.write(text)\nThen right-click on it and select Refactor, then Extract method to create a method called save_to_cache",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Reading and writing text files</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html",
+    "href": "text_preprocessing2.html",
+    "title": "4  Testing and debugging",
+    "section": "",
+    "text": "4.1 Testing\nWe will perform some more processing on the Pride and prejudice text, by removing illustration placeholders. We will first define the method filter_illustrations that inputs a list of chapter lines, and outputs filtered lines. This method will be applied to each chapter in turn to create a modified list of chapters.\nThis will be the opportunity to explore testing more in-depth and introduce debugging.\nTesting allows to verify systematically that methods function according to expectations. It is useful to guide the design of more complicated functions. There exists several testing frameworks for Python, and we will use pytest. Select the Testing menu on the left-hand side, and configure testiing it with pytest; select text_processing as discovery folder.\nCreate a tests folder under text_processing, and create a file test_gutenberg.py in the new folder. Add the following content to it:\nWe know that there are 61 chapters from reading the book, or scrolling to the last chapter…\nIn the Testing menu, you should see the name of your project folder. Unfolding it reveals a hierarchy of test scopes, allowing you to run all test_xx.py files in your project, or select individual test files or test methods.\nRunning the test_chapter_count test, to verify that one arrives to the right count, fails in this case, resulting in:\nThe line AssertionError: assert 59 == 61 informs us that the actual value computed by our code is 59, against the expected 61. Inspecting the chapter titles in the book more closely reveals that not all titles end with a period. Let us update our regular expression to search for zero or more periods, from:\nto\nRerun the test_chapter_count test again, and this should result in:",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#testing",
+    "href": "text_preprocessing2.html#testing",
+    "title": "4  Testing and debugging",
+    "section": "",
+    "text": "import text_processing.gutenberg as gb\n\nurl = \"https://www.gutenberg.org/ebooks/1342.txt.utf-8\"\n\ntxt = gb.read_txt(url, save_dir=os.path.join('text_processing', 'data'))\nnovel_lines = gb.list_novel_lines(txt)\nchapters = gb.list_by_chapter(novel_lines)\n\ndef test_chapter_count():\n    assert len(chapters) == 61\n\n\n\ntext_preprocessing/test_preprocessing.py F                               [100%]\n\n=================================== FAILURES ===================================\n______________________________ test_chapter_count ______________________________\n\n    def test_chapter_count():\n&gt;       assert len(chapters) == 61\nE       AssertionError: assert 59 == 61\nE        +  where 59 = len([['', '', 'It is a truth universally acknowledged, that a single man in possession', 'of a good fortune must be in wan...on those of Netherfield. The visit', 'was returned in due form. Miss Bennet’s pleasing manners grew on the', ...], ...])\n\ntext_preprocessing/test_preprocessing.py:11: AssertionError\n=========================== short test summary info ============================\nFAILED text_preprocessing/test_preprocessing.py::test_chapter_count - Asserti...\n============================== 1 failed in 0.06s ===============================\nFinished running tests!\n\nchapter_pattern = re.compile(r\"chapter [IVXL]+\\.\\]*\", flags=re.I)\n\nchapter_pattern = re.compile(r\"chapter [IVXL]+\\.*\\]*\", flags=re.I)\n\ntext_preprocessing/test_preprocessing.py .                               [100%]\n\n============================== 1 passed in 0.03s ===============================\nFinished running tests!",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#test-driven-development",
+    "href": "text_preprocessing2.html#test-driven-development",
+    "title": "4  Testing and debugging",
+    "section": "4.2 Test-driven development",
+    "text": "4.2 Test-driven development\nTest-driven development consists in defining tests for program functions, prior to writing the functions. This is recommended for more complex functions, for which the implementation may not be correct from the start. Test-driven development forces us to state ahead precisely what the output of functions should be.\nIn this case, we could want to make sure that applying the filter_illustrations method to all chapters will result in modified chapters that:\n\nare shorter or equal in length to the input chapters\n(but at least some chapters should be shorter)\ndo not contain the string ‘Illustration’\n\nIn gutenberg.py, add the method stub:\ndef filter_illustrations(lines):\n    pass  # we will fill this in later on\nIn tests/test_gutenberg.py, add the following function:\ndef test_illustration_filtering():\n    assert all(len(gb.filter_illustrations(chapter)) &lt;= len(chapter) for chapter in chapters)\n    assert not all(len(gb.filter_illustrations(chapter)) == len(chapter) for chapter in chapters)\n    assert not any('Illustration' in line for chapter in chapters for line in gb.filter_illustrations(chapter))\nWe can now write the code for filter_illustrations. We can observe in the text that illustrations start with a line starting with ‘[Illustration’ and end with a line ending with ’]’. We are going to list the starting lines and ending lines separately, and filter the text outside of illustrations, that is:\n\nthe lines from the start of the book to the first illustration start line\nthe lines between all illustration-ending lines and the next illustration-starting lines\nthe lines following the last illustration-ending line\n\ndef filter_illustrations(lines):\n    start_indices = [i for i, line in enumerate(lines) if line.startswith('[Illustration')]\n    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]\n    result = lines[0:start_indices[0]]\n    for i in range(len(end_indices)):\n        result += lines[end_indices[i] + 1: start_indices[i + 1]]\n    result += lines[end_indices[-1] + 1:]\n    return result",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#edge-cases",
+    "href": "text_preprocessing2.html#edge-cases",
+    "title": "4  Testing and debugging",
+    "section": "4.3 Edge cases",
+    "text": "4.3 Edge cases\nTesting the method with test_illustration_filtering results in an error:\n        result = lines[0:start_indices[0]]\n        for i in range(len(end_indices)):\n&gt;           result += lines[end_indices[i] + 1: start_indices[i + 1]]\nE           IndexError: list index out of range\n\ntext_preprocessing/gutenberg.py:71: IndexError\n=========================== short test summary info ============================\nFAILED text_preprocessing/test_preprocessing.py::test_illustration_filtering\nThe test fails with an index error: we are trying to access a list at an index that exceeds its limits. For a list of length n in Python, indices go from 0 to n-1. As we are iterating i between 0 and len(end_indices) - 1 through the range function, i is always a suitable index for end_indices. However, as start_indices and end_indices should have the same length, i+1 exceeds the maximum index for start_indices. Consequently, we should let i range from 0 to len(end_indices) - 1 (or equivalently, len(start_indices) - 1). This is also correct as the last illustration-ending line is already processed as a final edge case. Correct the function as follows:\ndef filter_illustrations(lines):\n    start_indices = [i for i, line in enumerate(lines) if line.startswith('[Illustration')]\n    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]\n    result = lines[0:start_indices[0]]\n    for i in range(len(end_indices) - 1):\n        result += lines[end_indices[i] + 1: start_indices[i + 1]]\n    result += lines[end_indices[-1] + 1:]\n    return result",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#raising-errors",
+    "href": "text_preprocessing2.html#raising-errors",
+    "title": "4  Testing and debugging",
+    "section": "4.4 Raising errors",
+    "text": "4.4 Raising errors\nTesting the method results in the same error as before however:\n        for i in range(len(end_indices) - 1):\n&gt;           result += lines[end_indices[i] + 1: start_indices[i + 1]]\nE           IndexError: list index out of range\nWe have assumed until now that start_indices and end_indices have the same length, but what if they haven’t? Let us force the filter_illustrations to return an error if the lists are of different lengths, and add an informative error message to it:\ndef filter_illustrations(lines):\n    start_indices = [i for i, line in enumerate(lines) if line.startswith('[Illustration')]\n    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]\n    if len(start_indices) != len(end_indices):\n        raise ValueError(f'found different indices: start indices: {start_indices}, end indices: {end_indices}')\n    result = lines[0:start_indices[0]]\n    for i in range(len(end_indices) - 1):\n        result += lines[end_indices[i] + 1: start_indices[i + 1]]\n    result += lines[end_indices[-1] + 1:]\n    return result\nTesting shows now that our assumption was indeed wrong, and that we detected more illustration endings than starts:\n        if len(start_indices) != len(end_indices):\n&gt;           raise ValueError(f'found different indices: start indices: {start_indices}, end indices: {end_indices}')\nE           ValueError: found different indices: start indices: [2, 245], end indices: [2, 111, 245]\n\ntext_preprocessing/gutenberg.py:68: ValueError\n\n\n\n\n\n\nNote\n\n\n\nPython exceptions are grouped into several types, which is useful for identifying sources of errors. When intentionally raising an error, one can generally choose from a list of more generic types, such as RuntimeError or ValueError.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#error-handling",
+    "href": "text_preprocessing2.html#error-handling",
+    "title": "4  Testing and debugging",
+    "section": "4.5 Error handling",
+    "text": "4.5 Error handling\nWhat could be useful here is to know which chapter lead to the error. We might modify the filter_illustrations method by passing a chapter index to it, but this would make the function call more complex. Since we are interested in the chapter indices for testing only, it is better to use a utility function in the test script. In test_illustration_filtering.py, add the new function list_erroring_chapters, and call it at the beginning of test_illustration_filtering:\ndef test_illustration_filtering():\n    assert not list_erroring_chapters(chapters)\n    assert all(len(gb.filter_illustrations(chapter)) &lt;= len(chapter) for chapter in chapters)\n    assert not all(len(gb.filter_illustrations(chapter)) == len(chapter) for chapter in chapters)\n    assert not any('Illustration' in line for chapter in chapters for line in gb.filter_illustrations(chapter))\n\ndef list_erroring_chapters(chapters):\n    erroring_chapters = []\n    for i, chapter in enumerate(chapters):\n      try:\n        gb.filter_illustrations(chapter)\n      except:\n        erroring_chapters.append(i)\n    return erroring_chapters\n\n\n\n\n\n\nNote\n\n\n\nThe try/except block provides control about the execution of programs when errors are encountered. With the try block, the gb.filter_illustration(chapter) is executed as long as no error is encountered. The except block is triggered if the call fails: without it, the program would stop with an error; with it, the program is continued in spite of the error, and erroring_chapters.append(i) is executed.\n\n\nOur test now fails, but giving us a list of chapters which lead to an error:\n    def test_illustration_filtering():\n&gt;       assert not list_erroring_chapters(chapters)\nE       AssertionError: assert not [47, 48, 60]\nE        +  where [47, 48, 60] = list_erroring_chapters([['', '', 'It is a truth universally acknowledged, that a single man in possession', 'of a good fortune must be in wan...on those of Netherfield. The visit', 'was returned in due form. Miss Bennet’s pleasing manners grew on the', ...], ...])\n\ntext_preprocessing/test_preprocessing.py:16: AssertionError\n\n\n\n\n\n\nNote\n\n\n\nThe statement not list_erroring_chapters(chapters) returns a truth value, True or False depending on whether the list returned by list_erroring_chapters(chapters) is empty or not. This relies on the fact that all values in Python, regardless of their data type, take a truth value. For lists, empty lists are falsy, while non-empty lists are truthy, so an empty list_erroring_chapters(chapters) resolves to False, and not list_erroring_chapters(chapters) to True.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#debugging",
+    "href": "text_preprocessing2.html#debugging",
+    "title": "4  Testing and debugging",
+    "section": "4.6 Debugging",
+    "text": "4.6 Debugging\nThe chapter indices 47, 48, and 60 correspond to the book chapters 48, 49 and 61 as Python starts indexing from 0. Knowing that errors occur in these chapters, we could inspect the source text for these chapters to find the source of the errors. This would be feasible here, because the text is fairly short. It would be more practical to be able to inspect the text as it is being executed. We can use debugging for this.\nIn gutenberg.py, left click to the left of the line raise ValueError( in the filter_illustrations. This defines a breakpoint for the debugger. In test_preprocessing.py, right-click to the left of the line def test_illustration_filtering():, and select Debug Test. This starts the debugger and opens the debugging menu, with:\n\nthe main window showing gutenberg.py, with a highlighted line raise ValueError( in the filter_illustrations method. This is were execution is temporally paused, because we set a breakpoint for the debugger. Note that the breakpoint can only be accessed if the start and end index lists are of different lengths.\nthe top left-hand-side menu shows the variables that are currently active and their values.\nthe bottom left-hand-side menu shows the call stack, listing the methods that are currently active.\nthe top bar above the main window displays play/pause buttons to proceed through the debugging. In practice, one may want to use several breakpoints to step through the program.\n\nAt this stage, we are not better informed than before, but we can use the active variables inspection offered by the debugger to add more informative variables. We could for instance add a variable to display a few lines before line 111, as this is the illustration end line for which the start line is missing. Add the following variable just before raising the ValueError:\nmissed_lines = lines[105:112]\nRerun the debugger for the test. The debugger shows the missed_lines variable, and we can now see that line 107 contains, but does not start with the string '[Illustration'.\n\n4.6.1 Conditional breakpoints\nBreakpoints can be edited to be executed according to some condition. Rather than adding a variable for debugging, we could also add a breakpoint earlier in the call stack. For instance we could set a breakpoint as we start processing chapter index 47.\nIn test_preprocessing.py, add a breakpoint at the line gb.filter_illustrations(chapter) in the list_erroring_chapters function. Then right-click on the breakpoint, and select Edit breakpoint. Next to Expression, type i == 47.\nRestart the debugger. The first breakpoint we encounter is our new, conditional breakpoint, which gives us access to the contents of the variable chapter at index i == 47. Click on the chapter variable on the top left-hand-side menu. This gives us the list of all the lines in this chapter. Knowing that our missing start line is a few lines ahead of line 111, we can directly inspect the chapter lines to find it.\n\n\n\n\n\n\nNoteStepping through the code\n\n\n\nFrom the first breakpoint, we can continue code execution step by step. The Step into function (downarrow on the top bar of the debugger) for instance brings us to the first line of filter_illustrations(chapter).\n\n\nWe have thus found that at least one illustration could not be detected because the '[Illustration' string did not start the line. Let us correct the way we detect illustration start lines by simply looking for lines that contain '[Illustration'\ndef filter_illustrations(lines):\n    start_indices = [i for i, line in enumerate(lines) if '[Illustration' in line]\n    end_indices = [i for i, line in enumerate(lines) if line.endswith(']')]\n    if len(start_indices) != len(end_indices):\n        raise ValueError(f'found different indices: start indices: {start_indices}, end indices: {end_indices}')\n    result = lines[0:start_indices[0]]\n    for i in range(len(end_indices) - 1):\n        result += lines[end_indices[i] + 1: start_indices[i + 1]]\n    result += lines[end_indices[-1] + 1:]\n    return result\nThe test should pass now.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing2.html#exercises",
+    "href": "text_preprocessing2.html#exercises",
+    "title": "4  Testing and debugging",
+    "section": "4.7 Exercises",
+    "text": "4.7 Exercises\n\n4.7.1 Everything is an object in Python, including functions\nAs we add more tests, it could be practical to have a function like list_erroring_chapters for other functions than filter_illustrations. We can modify list_erroring_chapters to make it more generic, by passing the tested function as an argument chapter_fn:\ndef list_erroring_chapters(chapters, chapter_fn):\n    erroring_chapters = []\n    for i, chapter in enumerate(chapters):\n      try:\n        chapter_fn(chapter)\n      except:\n        erroring_chapters.append(i)\n    return erroring_chapters\nHow should you modify the call to list_erroring_chapters in the body of test_illustration_filtering to reflect this change, and apply the new version of list_erroring_chapters to filter_illustrations?\nRerun the tests to make sure.\n\n\n4.7.2 What if some chapters have no illustrations?\nWhat would happen if we called filter_illustrations on a chapter that does not contain illustrations?\n\nHow can you modify test_illustration_filtering to test for this?\nHow can you modify filter_illustrations to return the chapter unmodified if this happened?\n\n\n\n4.7.3 Git\nMake a new git commit. Make sure to use the + icon to stage changes before committing them.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Testing and debugging</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing3.html",
+    "href": "text_preprocessing3.html",
+    "title": "5  Final script",
+    "section": "",
+    "text": "5.1 Utility libraries: more_itertools\nLet us now join chapter lines into alineas, using blank lines as alinea markers. We will remove blank lines for each chapter, and write the preprocessed book as a json file.\nWe will start by writing a test function to state ahead some desiderata for the reshaped text:\nIn the test script, add:\nOur reshape function can iterate over chapter lines and progressively build a single output string, but we can also look for a library that could directly regroup consecutive lines.\nWe will use the split_at function of the more_itertools library, to split the chapter lines at empty lines.\nBecause this is not a built-in library, we first need to install it. Make sure that the local .venv environment is active, and install the library from the terminal:\nthen in the script:\nThe reshape function implements the main functionality, but does not cover consecutive empty lines or blanks. This becomes apparent when running the test function. We can deal with consecutive empty lines by filtering them out after splitting, and with consecutive blanks by stripping lines when rebuilding alineas:\nAt this stage we should see that all but the final test (no consecutive blank spaces) succeed.\nAdd the following utility function to test_gutenberg.py:\nAnd replace the last assertion of test_alinea_shaping with:\nRunning the test will still fail, but also display the indices of the erroring chapters. In this, case the 14th chapter (index 13) is the culprit.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Final script</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing3.html#utility-libraries-more_itertools",
+    "href": "text_preprocessing3.html#utility-libraries-more_itertools",
+    "title": "5  Final script",
+    "section": "",
+    "text": "pip install more_itertools\n\nfrom more_itertools import split_at\n\ndef reshape(lines):\n    splitlines = [linegroup for linegroup in split_at(lines, lambda x: x == '')]\n    alineas = [' '.join(linegroup) for linegroup in splitlines]\n    return '\\n'.join(alineas)\n\n\n\n\n\n\nNoteLambda expressions and anonymous functions\n\n\n\nThe expression lambda x: x == '' defines an anonymous function that takes an argument x and returns the value of the expression x == ''. This function is applied in turn to each element of the lines list.\nFunctions that return a truth value are called predicates. The split_at function takes two arguments: an iterable variable such as a list, and a predicate that identifies which elements of the iterable should be used as split points.\n\n\n\ndef reshape(lines):\n    splitlines = [linegroup for linegroup in split_at(lines, lambda x: x == '') if linegroup]\n    alineas = [' '.join(line.strip() for line in linegroup) for linegroup in splitlines]\n    return '\\n'.join(alineas)\n\n\ndef list_failing_chapters(chapters, test_fn):\n    return [i for i, chapter in enumerate(chapters) if not test_fn(chapter)]\n\nassert not list_failing_chapters(chapters, lambda chapter: \"  \" not in gb.reshape(chapter))",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Final script</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing3.html#interactive-debugging",
+    "href": "text_preprocessing3.html#interactive-debugging",
+    "title": "5  Final script",
+    "section": "5.2 Interactive debugging",
+    "text": "5.2 Interactive debugging\nWe can use this information about chapters for debugging:\n\nadd a breakpoint to the last assertion of test_alinea_shaping\nstart the debugger until the breakpoint is reached\nnow add a conditional breakpoint to the last line of the reshape(lines) function in gutenberg.py, selecting Hit count 14\nreturn to the test_alinea_shaping function definition, and edit the breakpoint to make it conditional, with the condition Wait for breakpoint: and select the breakpoint in gutenberg.py from the pop-up list\ncontinue debugging with F5, or the Continue icon on the top debugging bar. This takes the debugger to the conditional breakpoint in the reshape function, but only at the 14th count.\nfrom there, one can access the lines or alineas of the chapter to find one with a double blank,\n\nReviewing the alineas reveals the following source of error:\nthat he never read novels”      H.T Feb 94\nThis line is part of an illustration placeholder, which we forgot to remove, as the reshape function does not call filter_illustrations yet. Let us correct that in reshape:\ndef reshape(lines):\n    lines = filter_illustrations(lines)\n    splitlines = [linegroup for linegroup in split_at(lines, lambda x: x == '') if linegroup]\n    alineas = [' '.join(line.strip() for line in linegroup) for linegroup in splitlines]\n    return '\\n'.join(alineas)\nAll tests should pass now.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Final script</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing3.html#saving-to-json",
+    "href": "text_preprocessing3.html#saving-to-json",
+    "title": "5  Final script",
+    "section": "5.3 Saving to json",
+    "text": "5.3 Saving to json\nLet us save the preprocessed text to a local file for later processing.\nimport json\n\ndef save_to_json(chapters, path):\n  with open(path, 'w') as f:\n    json.dump(chapters, f, ensure_ascii=False, indent=2)",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Final script</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing3.html#main-function",
+    "href": "text_preprocessing3.html#main-function",
+    "title": "5  Final script",
+    "section": "5.4 Main function",
+    "text": "5.4 Main function\nLet us group the separate processing steps into a preprocess function, and make the script callable:\ndef preprocess(url, title, save_dir=os.path.join('text_preprocessing', 'data')):\n    text = read_txt(url, file_name=f\"{title}.txt\")\n    chapters = [reshape(chapter) for chapter in list_by_chapter(list_novel_lines(text))]\n    save_to_json(chapters, os.path.join(save_dir, f\"{title}.json\"))\n\n\nif __name__ == '__main__':\n    url = \"https://www.gutenberg.org/ebooks/1342.txt.utf-8\"\n    title = 'pride_and_prejudice'\n    preprocess(url, title)\nWith the gutenberg.py script opened, press the Play icon (‘Run Python File’) on the top-right menu to execute the script.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Final script</span>"
+    ]
+  },
+  {
+    "objectID": "text_preprocessing3.html#exercises",
+    "href": "text_preprocessing3.html#exercises",
+    "title": "5  Final script",
+    "section": "5.5 Exercises",
+    "text": "5.5 Exercises\n\n5.5.1 json dump with default arguments\nModify the save_to_json function to call json.dump with the default arguments for ensure_ascii and indent. Run the gutenberg.py script again and observe the result on the json output pride_and_prejudice.json\n\n\n5.5.2 split and split_at\nCompare the string function split and the more generic split_at.\nHow can you call each of these functions to split the string \"a, b, c\" into the list ['a', 'b', 'c']?\nModify both function calls to split \"a, b, and c\" into ['a', 'b', 'c'].\n\n\n5.5.3 Refactoring\nRewrite the filter_illustrations method to use split_at with a predicate using the '[Illustration' substring. Make sure that multiline illustrations are properly removed and that all tests still pass.\n\n\n5.5.4 Git\nMake a new git commit.",
+    "crumbs": [
+      "Text preprocessing",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Final script</span>"
+    ]
+  }
+]

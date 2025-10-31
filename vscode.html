@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Working with Python in Visual Studio Code – Practical Python for the Humanities</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./data_types.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4bd28bb095a8375e62ef9912c091a0aa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./vscode.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Working with Python in Visual Studio Code</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Practical Python for the Humanities</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./vscode.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Working with Python in Visual Studio Code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Built-in types</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Text preprocessing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text_preprocessing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Reading and writing text files</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text_preprocessing2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Testing and debugging</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./text_preprocessing3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Final script</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#installing-python" id="toc-installing-python" class="nav-link active" data-scroll-target="#installing-python"><span class="header-section-number">1.1</span> Installing Python</a></li>
+  <li><a href="#the-visual-studio-code-ide" id="toc-the-visual-studio-code-ide" class="nav-link" data-scroll-target="#the-visual-studio-code-ide"><span class="header-section-number">1.2</span> The Visual Studio Code IDE</a>
+  <ul class="collapse">
+  <li><a href="#why-using-an-ide" id="toc-why-using-an-ide" class="nav-link" data-scroll-target="#why-using-an-ide"><span class="header-section-number">1.2.1</span> Why using an IDE</a></li>
+  <li><a href="#installing-visual-studio-code" id="toc-installing-visual-studio-code" class="nav-link" data-scroll-target="#installing-visual-studio-code"><span class="header-section-number">1.2.2</span> Installing Visual Studio Code</a></li>
+  </ul></li>
+  <li><a href="#activating-the-python-environment-from-the-terminal" id="toc-activating-the-python-environment-from-the-terminal" class="nav-link" data-scroll-target="#activating-the-python-environment-from-the-terminal"><span class="header-section-number">1.3</span> Activating the Python environment from the terminal</a>
+  <ul class="collapse">
+  <li><a href="#mac-linux-windows-with-git-bash" id="toc-mac-linux-windows-with-git-bash" class="nav-link" data-scroll-target="#mac-linux-windows-with-git-bash"><span class="header-section-number">1.3.1</span> Mac / Linux / Windows with Git Bash</a></li>
+  <li><a href="#windows-powershell" id="toc-windows-powershell" class="nav-link" data-scroll-target="#windows-powershell"><span class="header-section-number">1.3.2</span> Windows PowerShell</a></li>
+  </ul></li>
+  <li><a href="#jupyter-notebooks-in-vs-code" id="toc-jupyter-notebooks-in-vs-code" class="nav-link" data-scroll-target="#jupyter-notebooks-in-vs-code"><span class="header-section-number">1.4</span> Jupyter notebooks in VS Code</a></li>
+  <li><a href="#git-and-github-in-vs-code" id="toc-git-and-github-in-vs-code" class="nav-link" data-scroll-target="#git-and-github-in-vs-code"><span class="header-section-number">1.5</span> Git and GitHub in VS Code</a>
+  <ul class="collapse">
+  <li><a href="#project-structure" id="toc-project-structure" class="nav-link" data-scroll-target="#project-structure"><span class="header-section-number">1.5.1</span> Project structure</a></li>
+  <li><a href="#signing-in-to-github" id="toc-signing-in-to-github" class="nav-link" data-scroll-target="#signing-in-to-github"><span class="header-section-number">1.5.2</span> Signing in to GitHub</a></li>
+  <li><a href="#ssh-setup" id="toc-ssh-setup" class="nav-link" data-scroll-target="#ssh-setup"><span class="header-section-number">1.5.3</span> ssh setup</a></li>
+  <li><a href="#initial-commit" id="toc-initial-commit" class="nav-link" data-scroll-target="#initial-commit"><span class="header-section-number">1.5.4</span> Initial commit</a></li>
+  </ul></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.6</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#the-left-menu-bar" id="toc-the-left-menu-bar" class="nav-link" data-scroll-target="#the-left-menu-bar"><span class="header-section-number">1.6.1</span> The left menu bar</a></li>
+  <li><a href="#command-palette" id="toc-command-palette" class="nav-link" data-scroll-target="#command-palette"><span class="header-section-number">1.6.2</span> Command palette</a></li>
+  <li><a href="#themes" id="toc-themes" class="nav-link" data-scroll-target="#themes"><span class="header-section-number">1.6.3</span> Themes</a></li>
+  <li><a href="#syntax-highlighting" id="toc-syntax-highlighting" class="nav-link" data-scroll-target="#syntax-highlighting"><span class="header-section-number">1.6.4</span> Syntax highlighting</a></li>
+  <li><a href="#python-formatter" id="toc-python-formatter" class="nav-link" data-scroll-target="#python-formatter"><span class="header-section-number">1.6.5</span> Python formatter</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Working with Python in Visual Studio Code</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In this session, we will set up Visual Studio Code for Python, and run a simple script that will allow us to introduce some Python concepts.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Concepts
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Integrated Development Environment (IDE)</li>
+<li>Python environment</li>
+<li>Python REPL</li>
+<li>Version control with git and GitHub</li>
+</ul>
+</div>
+</div>
+<section id="installing-python" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="installing-python"><span class="header-section-number">1.1</span> Installing Python</h2>
+<p>Check your python installation: from a terminal, type <code>python --version</code>. Install Python from <a href="https://www.python.org/downloads/">python.org</a> if needed.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If installing Python on Windows, you can follow the installer’s invitation to disabling the path length limit.</p>
+</div>
+</div>
+</section>
+<section id="the-visual-studio-code-ide" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="the-visual-studio-code-ide"><span class="header-section-number">1.2</span> The Visual Studio Code IDE</h2>
+<section id="why-using-an-ide" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="why-using-an-ide"><span class="header-section-number">1.2.1</span> Why using an IDE</h3>
+<p>Integrated Development Environments (IDE) bring together useful features for programming under a single user interface:</p>
+<ul>
+<li>a text editor for writing/reading code and text files</li>
+<li>coupling to execution environments such as Python virtual environments, for running code from the interface</li>
+<li>language services, available as language extensions, for e.g., Python. This gives the user access to useful features for writing code: automatic code completion, code documentation, syntax highlighting, refactoring and code navigation.</li>
+<li>a debugger, for executing a (failing) program step by step while allowing to inspect the value of the program’s variables</li>
+<li>a testing environment for code testing</li>
+<li>coupling to other services like git version control and GitHub.</li>
+</ul>
+<p>Visual Studio Code (VS Code) is a popular IDE (Integrated Development Environment). It was the first IDE to decouple language services from the development environment proper, allowing to work with different languages from a same environment.</p>
+<p>While the features listed above can also be accessed from a terminal, VS Code makes it simple to work with them together, and also allows us to work similarly regardless of our operating systems.</p>
+</section>
+<section id="installing-visual-studio-code" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="installing-visual-studio-code"><span class="header-section-number">1.2.2</span> Installing Visual Studio Code</h3>
+<p>Download Visual Studio Code from <a href="https://code.visualstudio.com/Download">code.visualstudio.com</a>.</p>
+<p>After installing and launching VS Code, you will be guided by a quick walkthrough, <code>Get started with VS Code</code>, prompting you to:</p>
+<ul>
+<li><em>Use AI features</em> - we won’t use them here</li>
+<li><em>Choose your theme</em> - the initial choice is basic, but more eye-pleasing themes can be installed later:
+<ul>
+<li>from the menu: <em>File</em> &gt; <em>Preferences</em> &gt; <em>Themes</em> &gt; <em>Color theme</em></li>
+<li>with a short cut: Ctrl-K Ctrl-T</li>
+</ul></li>
+<li><em>Rich support for all languages</em> - clicking takes you to the extensions marketplace (Ctrl-Shift-X, or <code>Extensions</code> icon on the left-bar menu):
+<ul>
+<li>enter ‘python’ in the search field</li>
+<li>select the <em>Python</em> extension, with the description starting by <em>Python language support</em></li>
+<li>and install the extension</li>
+</ul></li>
+</ul>
+<p>Installing the Python extension starts a new walkthrough, <code>Get started with Python development</code>, inviting you to</p>
+<ul>
+<li><em>Open or create a project folder</em>: create a dedicated folder, e.g.&nbsp;<code>practical-python</code>, for this and following lessons.</li>
+<li><em>Create a Python file</em>: this opens a new file in the main window, with a provisory title ‘Untitled-1’
+<ul>
+<li>in the file, type <code>print("Hello World!")</code></li>
+<li>click Ctrl-S to save the file; save it as <code>hello_world.py</code></li>
+</ul></li>
+<li><em>Select or create a Python environment</em>:
+<ul>
+<li>click on the <em>Create environment</em> button</li>
+<li>in the top window, select <em>Venv</em> as environment type: <code>venv</code> virtual environments use a built-in python package, in contrast to Conda, so they do not require an additional installation; besides, the environment’s files are stored in a project-local folder by default, and can be easily removed at the end of the project.</li>
+<li>select a Python interpreter (the latest one if you have several versions) for the environment</li>
+<li>by default, the virtual environment is always called <code>.venv</code> (you only need one environment per project)</li>
+</ul></li>
+<li><em>Run and debug your Python file</em>:
+<ul>
+<li>select/open <code>hello_world.py</code> - click on the right tab in the main editor window, or from the <em>Explorer</em> menu (top icon on the left bar)</li>
+<li>you can verify that the correct environment is selected on the bottom right of the interface, it should appear as <code>3.xx.yy (.venv)</code>, where 3.xx.yy is your Python version.</li>
+<li>to run <code>hello_world.py</code>, click on the triangle/arrow icon on the top right of the interface. This will launch a terminal, execute the script with the appropriate command for your operating system, and print the script’s output to the terminal.</li>
+</ul></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>you can always return to a walkthrough: the ones that you have visited appear on the welcome page when you launch VS Code, and they are also listed under the top menu bar: <em>Help</em> &gt; <em>Welcome</em></li>
+<li>the <em>Command Palette</em> is a command search bar. It is invoked with Ctrl-Shift-P or F1</li>
+<li>VS Code has many functionalities, many of which are associated to a keyboard shortcut. If you only want to remember one, let it be Ctrl-Shift-P (or F1). The second one to remember is Ctrl-K Ctrl-R, for an <a href="https://code.visualstudio.com/shortcuts/keyboard-shortcuts-linux.pdf">overview of keyboard shortcuts</a>.</li>
+<li>not all functionalities are directly available in all circumstances, as their availability may depend on which VS Code window is active at a particular time (explorer, text editor, terminal, etc.)</li>
+<li>some commands launch a pop-up window at the top of the interface. Press <code>Esc</code> to close it.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="activating-the-python-environment-from-the-terminal" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="activating-the-python-environment-from-the-terminal"><span class="header-section-number">1.3</span> Activating the Python environment from the terminal</h2>
+<p>We will need to use the terminal for installing additional Python libraries. Our local Python environment needs to be activated before installing these libraries.</p>
+<section id="mac-linux-windows-with-git-bash" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="mac-linux-windows-with-git-bash"><span class="header-section-number">1.3.1</span> Mac / Linux / Windows with Git Bash</h3>
+<p>Using the command palette, select or type <code>Python: Create Terminal</code> to open a terminal where the Python environment is already activated.</p>
+<p>Alternatively, one can open a bash terminal with <code>Create New Terminal (With Profile)</code> and select <code>bash</code> (or <code>Git Bash</code>). In the terminal, activate the Python environment with:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="windows-powershell" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="windows-powershell"><span class="header-section-number">1.3.2</span> Windows PowerShell</h3>
+<p>Open a PS terminal from the command palette with <code>Create New Terminal (With Profile)</code> and select <code>PowerShell</code>.</p>
+<p>In the terminal, type</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If this fails with an error stating that the file “cannot be loaded because running scripts is disabled on this system”, type <code>Set-ExecutionPolicy Unrestricted -Scope Process</code> in the terminal and retry.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="jupyter-notebooks-in-vs-code" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="jupyter-notebooks-in-vs-code"><span class="header-section-number">1.4</span> Jupyter notebooks in VS Code</h2>
+<p>Install <code>jupyter</code> in your <code>.venv</code> python environment: open a terminal; ensure that the environment is activated (the command line should start with <code>(.venv)</code>), and type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install jupyter</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create a jupyter notebook, <code>hello.ipynb</code>, and select the kernel button on the top right corner of the notebook. Choose successively: <em>Select Another Kernel</em> &gt; <em>Python environments</em> &gt; <em>.venv</em></p>
+</section>
+<section id="git-and-github-in-vs-code" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="git-and-github-in-vs-code"><span class="header-section-number">1.5</span> Git and GitHub in VS Code</h2>
+<p>Let us set up a repository to record code and notebooks at different stages.</p>
+<section id="project-structure" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="project-structure"><span class="header-section-number">1.5.1</span> Project structure</h3>
+<p>Let us first set up a basic structure for the project:</p>
+<ul>
+<li><p>Create a <code>quickstart</code> folder and move the starter script and notebook under it</p></li>
+<li><p>leave the <code>.venv</code> folder at the root of the directory.</p></li>
+<li><p>add a new file <code>.gitignore</code> at the root of the directory, to specify git exclusion patterns. Add the following lines to it:</p>
+<pre><code>.venv
+.vscode
+*.pyc  </code></pre></li>
+<li><p>add a README.md file, with the following content for instance:</p>
+<pre><code># Practical Python for the Humanities</code></pre></li>
+</ul>
+</section>
+<section id="signing-in-to-github" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="signing-in-to-github"><span class="header-section-number">1.5.2</span> Signing in to GitHub</h3>
+<p>Open the <code>Accounts</code> menu at the bottom left of the interface, and select <code>Backup and Sync settings</code>; sign in to GitHub, authorizing VSCode to access your GitHub account. Now return to VSCode, your GitHub username should appear in the <code>Accounts</code> menu.</p>
+</section>
+<section id="ssh-setup" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="ssh-setup"><span class="header-section-number">1.5.3</span> ssh setup</h3>
+<p>We need to setup an SSH (Secure-Shell Protocol) connection between the local repository and GitHub</p>
+<p>Check if you already have an ssh keypair; from a bash or PS terminal, type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~<span class="dt">\.</span>ssh<span class="dt">\i</span>d_ed25519.pub</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If this outputs a line starting with ssh-ed25519, you have a keypair. You can copy the line (this is your public key) for the next step.</p>
+<p>Otherwise, generate an ssh keypair with ssh-keygen from the terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-C</span> <span class="st">"work"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Replace ‘work’ by any comment that identifies your laptop.</p>
+<p>Add the public key to your GitHub account:</p>
+<ul>
+<li>login to GitHub</li>
+<li>select your account menu on the top-right of the page</li>
+<li>select <em>Settings</em>, then on the left-hand-side menu, <em>SSH and GPG keys</em></li>
+<li>click on <em>New SSH key</em>: paste the public key in the <em>Key</em> field, and add the “work” or your own identifier to the <em>Title</em> field.</li>
+</ul>
+</section>
+<section id="initial-commit" class="level3" data-number="1.5.4">
+<h3 data-number="1.5.4" class="anchored" data-anchor-id="initial-commit"><span class="header-section-number">1.5.4</span> Initial commit</h3>
+<p>Toggle the source-control menu (Ctrl-Shift-G), and</p>
+<ul>
+<li>click on <code>Initialize repository</code>. The changes are set to <em>untracked</em> (U). You can choose to stage each file individually, or stage all files together when committing.</li>
+<li>Enter <code>Initial commit</code> as message, then click on <code>Commit</code>.</li>
+<li>Select <code>Publish Branch</code>. The name of the repository is set to the VSCode project folder name, which is the best default. You can choose to create a public or a private repository.</li>
+</ul>
+<p>The Graph submenu gives an overview of commits.</p>
+<p>On the bottom left of the VSCode window, click on <code>main</code>, then hover over <code>main</code> or <code>origin/main</code> and select the GitHub icon to open the repository in your browser.</p>
+</section>
+</section>
+<section id="exercises" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.6</span> Exercises</h2>
+<section id="the-left-menu-bar" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="the-left-menu-bar"><span class="header-section-number">1.6.1</span> The left menu bar</h3>
+<p>Click in turn on each of the 6 icons on the (top of the) left menu bar to find out what it does, and fold each of them back by clicking on them again.</p>
+</section>
+<section id="command-palette" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="command-palette"><span class="header-section-number">1.6.2</span> Command palette</h3>
+<p>Open the command palette, and search for <code>python</code>, for python-related commands.</p>
+<ul>
+<li>Try out <em>Start Native Python REPL</em>, and print <em>Hello World!</em> in the REPL.</li>
+<li>Now use the command palette again, but this time to create a new file, and save it as <code>hello_world_v2.py</code>. Leave it empty for now.</li>
+<li>Use the command palette to create a new venv-based python environment, but name it <code>.venv2</code>. What happens when you try to do that, and why?</li>
+</ul>
+</section>
+<section id="themes" class="level3" data-number="1.6.3">
+<h3 data-number="1.6.3" class="anchored" data-anchor-id="themes"><span class="header-section-number">1.6.3</span> Themes</h3>
+<p>I find none of the basic VS Code themes particularly pleasant. Browse online to <a href="https://vscodethemes.com/">vscodethemes.com</a>:</p>
+<ul>
+<li>select <em>Python</em> on the top bar menu, to see how different themes highlight Python syntax.</li>
+<li>click on the light icon next on the top bar menu, if you prefer light or dark themes</li>
+<li>click on one theme that you like, then select <em>Open with VS Code</em>. If nothing happens, take note of the theme’s name and …</li>
+<li>head back to VS Code, open the Extensions Marketplace, and enter the theme’s name.</li>
+<li>select the theme’s extension, and click on <em>Install</em></li>
+</ul>
+</section>
+<section id="syntax-highlighting" class="level3" data-number="1.6.4">
+<h3 data-number="1.6.4" class="anchored" data-anchor-id="syntax-highlighting"><span class="header-section-number">1.6.4</span> Syntax highlighting</h3>
+<p>Edit ‘hello_world_v2.py’ created above and add the following content to it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> <span class="st">"Hello world!"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(message)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol type="1">
+<li><p>Run the file and make sure its output is correct.</p></li>
+<li><p>Now replace one of the double quotes by a single quote in “Hello World!”. The string should be highlighted as a result. Hover over it for information. What happens when you run the script?</p></li>
+<li><p>Without correcting the error, insert a few blank spaces to the left of <code>message</code> on the first line. What happens?</p></li>
+<li><p>Now add a typo to one of the instances of ‘message’. What happens now? If you click on the mention that is highlighted, you should see a bulb icon appear; clicking on it should list correction suggestions (you can also directly type Ctrl-. after clicking on the mention).</p></li>
+</ol>
+</section>
+<section id="python-formatter" class="level3" data-number="1.6.5">
+<h3 data-number="1.6.5" class="anchored" data-anchor-id="python-formatter"><span class="header-section-number">1.6.5</span> Python formatter</h3>
+<p>Python formatters increase the readability of the code by enforcing styling recommendations. They can be installed as extensions.</p>
+<p>Install for instance <code>Black Formatter</code>, then select <code>hello_world_v2.py</code>. Add extra blanks around the <code>=</code> sign, and extra lines at the beginning and end of the file. Run the formatter with <code>Ctrl-Shift-I</code>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./data_types.html" class="pagination-link" aria-label="Built-in types">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Built-in types</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
